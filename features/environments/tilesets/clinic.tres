@@ -1,0 +1,16 @@
+[gd_resource type="TileSet" format=3 uid="uid://t02petcrnhkm"]
+
+[ext_resource type="Texture2D" uid="uid://c0d3y3pb1xoq0" path="res://assets/hospital/hospital_tiles.png" id="1_t6brr"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_j0ypk"]
+texture = ExtResource("1_t6brr")
+2:24/0 = 0
+3:24/0 = 0
+13:18/0 = 0
+13:19/0 = 0
+13:28/0 = 0
+14:28/0 = 0
+13:20/0 = 0
+
+[resource]
+sources/0 = SubResource("TileSetAtlasSource_j0ypk")

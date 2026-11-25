@@ -13,11 +13,22 @@ da direita; diálogos e escolhas ficam ancorados na parte inferior da área jog�
 A cutscene usa o viewport inteiro, com margens e tipografia compactas para essa
 resolução, sem alterar o canvas de 1024 × 512 das artes importadas.
 
+A lateral mostra o objetivo, o afeto de Tob e os controles, com um título discreto
+da fase. Objetivo e comandos têm blocos destacados, fontes maiores e borda dourada.
+Local, lista de itens e frases auxiliares foram retirados do HUD; coleta e progresso
+continuam controlados pelas fases e apresentados pelas interações e mensagens.
+
 Os mapas provisórios mantêm suas coordenadas de mundo originais. A cena
 `features/environments/world_camera.tscn` os enquadra proporcionalmente na tela,
 sem escalar colisões ou mudar as distâncias das interações. Por isso, coordenadas
 como `y = 570` continuam válidas no mapa, mas aparecem dentro dos 512 pixels da
 tela. Os limites de movimento reservam espaço para os rótulos do jogador.
+
+Cada ambiente pode configurar `camera_frame` no Inspector. O interior usa
+`Rect2(24, 96, 816, 544)`, ocupando cerca de 19% mais espaço linear na tela
+que o enquadramento anterior, sem escalar a física. As trocas de ambiente
+atualizam a câmera durante o fade; rua, praça e clínica mantêm o enquadramento
+original. O preview com F6 usa a mesma configuração da casa.
 
 Rua, casa e praça também possuem uma câmera de preview, ativa somente quando
 executadas isoladamente com F6. Nas fases, apenas a câmera principal fica ativa.
@@ -51,9 +62,18 @@ reiniciar jogo). Executando uma fase isoladamente com F6, ambos reiniciam essa f
 
 As quatro falas da introdução são as fornecidas pelo usuário/GDD, sem revisão
 gramatical. As cutscenes usam cenários e personagens separados das artes da equipe,
-com mudanças de imagens conforme as falas. Praça, janela, graveto e alerta sonoro
+com mudanças de imagens conforme as falas. Graveto e alerta sonoro
 são provisórios; carinho e lambeijos são representados pelo resultado narrativo,
 sem animação específica nesta versão. Tob acompanha o jogador com seu visual atual.
+
+A praça usa grama, folhas e flores do tileset Assorted Pixel Art. O caminho de
+areia destaca o trajeto entre a entrada e os pontos 1, 2 e 3. A fonte de Cozy Town
+fica no centro, enquanto árvores, pedras e flores de Pixel 16 Woods decoram
+as bordas. A bacia da fonte e os troncos têm colisão; o percurso permanece livre.
+Abra `features/phase_two/plaza.tscn` com F6 para ver a praça. A subcena
+`plaza_scenery.tscn` reúne as camadas `Grass`, `SandPath`, `GrassDetails`, os
+objetos de `BorderDecor` e a instância da fonte. Para pintar areia, use o terreno
+**Caminho de areia** do TileSet `features/environments/tilesets/plaza.tres`.
 
 Os visuais provisórios agora são nodes de cena editáveis no Godot. A casa e a rua são cenas independentes, conectadas por portas com fade. Os itens permanecem com o jogador durante as transições.
 
@@ -70,7 +90,11 @@ Os visuais provisórios agora são nodes de cena editáveis no Godot. A casa e a
   **Levar para casa**. As duas primeiras opções exigem buscar o material antes.
 - **Pano:** é colocado junto ao poste, mas gera alerta sonoro e orientação em
   vermelho, sem pontuar ou encerrar a fase. Você pode tentar outra solução.
-- **Casinha de madeira:** é montada junto ao poste e abriga Tob; rende 1 coração.
+- **Casinha de madeira:** é vermelha, montada junto ao poste e abriga Tob;
+  rende 1 coração. Depois de montada, permanece na rua durante as fases 4 e 5
+  da campanha. Reiniciar o jogo limpa essa construção junto com o afeto.
+  A casinha fica à esquerda do poste; as cutscenes posteriores na rua também
+  mostram a arte da equipe com casinha, somente se ela tiver sido construída.
 - **Dentro de casa:** convide Tob, avance a mensagem e conduza-o até a porta.
   Interaja com a porta para entrar: após o fade, Tob aparece no interior e a fase
   termina com 2 corações. Só convidá-lo não concede recompensa.
@@ -106,8 +130,15 @@ suspeita do personagem. Veja [a orientação da FDA sobre medicamentos para anim
 
 Para testar só a fase, abra `features/phase_four/phase_four.tscn` e pressione F6.
 Para a cutscene isolada, abra `features/phase_four/intro_preview.tscn`.
-A mãe, o veterinário, a clínica da gameplay e os sons são provisórios; a arte da
-clínica feita pela equipe está importada e aparece como ilustração no ambiente.
+A mãe, o veterinário e os sons ainda têm apresentação provisória. O cenário usa
+o tileset hospitalar fornecido: maca de exame central, escritório do veterinário
+no canto superior direito, armários, carrinho médico, banco de espera, plantas
+e janelas. Tob aguarda sobre a maca. Os móveis têm colisão, com caminhos livres
+até os personagens e a saída. As artes da equipe usadas nas cutscenes permanecem.
+
+Para editar a decoração, abra `features/phase_four/clinic_scenery.tscn`; piso e
+paredes ficam em camadas de tiles e os móveis são nós separados. Veja os
+[recortes e a origem do hospital](assets/hospital/README.md).
 
 ### Fase 5 — Uma família para Tob
 
@@ -133,6 +164,52 @@ ou `features/phase_five/intro_preview.tscn` para ver sua introdução.
 A fase começa com uma cutscene de Visual Novel: cenários e personagens preenchem a tela inteira, com o diálogo sobreposto na parte inferior. `Espaço`, `Enter`, `E`, clique no fundo ou botão avançam uma fala por vez. Ao terminar, o botão **Começar fase** inicia um fade para a gameplay; personagem, ambientes e HUD ficam ocultos e desativados até esse momento. Reiniciar a fase reapresenta a cutscene.
 
 ## Organização e edição no Godot
+
+O interior da casa usa os atlas de 48 pixels do pack Modern Tiles Free, inspirado
+nas artes `salaTapete.png` e `cozinha.png` da equipe. Uma pequena sala ocupa o
+canto superior esquerdo, com sofá e tapete verdes; a cozinha fica à direita,
+com bancadas, fogão e armários. As paredes são amarelas e o piso da sala é de madeira.
+Abra `features/environments/house_interior.tscn` com F6 para ver a decoração ou
+`features/environments/house.tscn` para incluir os objetos de interação.
+
+`Floor` e `Walls` são camadas de tiles; os móveis são nós separados com recortes
+AtlasTexture editáveis. Os corpos de colisão ficam nas bases dos móveis, sem
+escalar a física. As cinco fases herdam a decoração, mantendo seus itens e atores.
+A comida, a ração e a água foram reposicionadas na cozinha. O pano/caminha ficam
+à frente da sala, e Tob acolhido aparece no tapete. A fase 2 usa a janela dessa
+cena para o arremesso do graveto. Consulte o
+[registro dos atlas e recortes](assets/modern_interiors/README.md).
+
+A porta fica centralizada na abertura da parede sul, com a base alinhada ao
+rodapé. Sua interação não mostra o círculo provisório sobre o sprite. Os ícones
+de restos de comida, ração e água têm escala 25% menor que na primeira montagem
+do interior; título, raio de interação e regras de coleta continuam iguais.
+
+O chão da rua usa os assets `A5_Street_Rasak.png` (asfalto e faixas) e
+`grass_spring.png`, do pack Farm RPG (grama). Abra
+`features/environments/street_ground.tscn` para pintar as camadas `Grass`,
+`Asphalt` e `RoadMarkings`. O asfalto usa tiles de 48 × 48 no TileSet
+`features/environments/tilesets/street.tres`. A grama usa tiles de 16 × 16 no
+TileSet `features/environments/tilesets/grass.tres`, com escala 3× na camada
+para ocupar células de 48 pixels no mundo. Os sprites usam filtro nearest.
+As células ficam salvas na cena, sem geração durante a gameplay.
+
+A camada `GrassDetails` acrescenta tufos, flores e pequenas manchas de terra
+da folha `TopDownModernExterior_16x16.png`. Ela é editável separadamente e usa
+escala 3×. Um shader remove o fundo verde dos recortes para integrá-los à grama
+atual. Origem e recortes: [assets/assorted_pixel_art/README.md](assets/assorted_pixel_art/README.md).
+
+`street.tscn` instancia esse chão em `Scenery/Ground`, e as ruas das cinco fases
+herdam a composição, incluindo a iluminação da tempestade. O chão não adiciona
+barreiras ao movimento. A origem dos
+assets está registrada em [assets/rasak/README.md](assets/rasak/README.md) e
+[assets/farm_rpg/README.md](assets/farm_rpg/README.md).
+
+O poste usa a cena reutilizável `features/props/street_lamp.tscn`, com o sprite
+curvo do pack nyknck escolhido pela equipe. Nas fases comuns ele fica estático;
+na fase 3, a animação `storm` alterna os frames apagado, fraco e aceso da folha
+`SL001.png`. Recortes e duração dos frames ficam em `street_lamp_frames.tres`,
+editáveis no Inspector. Veja [assets/nyknck/README.md](assets/nyknck/README.md).
 
 - `features/campaign/campaign.tscn`: cena principal, sequência das fases e afeto da sessão.
 - `features/phase_one/phase_one.tscn`: composição da primeira fase, executável com F6.
@@ -165,6 +242,16 @@ A fase começa com uma cutscene de Visual Novel: cenários e personagens preench
 - `features/tob/tob.tscn`: Tob reutilizável, com interação e visual em pixel art; instanciado em `street.tscn`.
 - `features/tob/tob_idle.tres`: animação de espera com oito frames da folha `Dogs-Remastered-12.png`.
 - `features/interaction/interactable.tscn`: objeto reutilizável com identificador, título e distância de interação exportados.
+
+Os marcadores genéricos usam somente uma exclamação dourada de 40 pixels, com
+contorno escuro e sombra. Círculos e ponto central ficam ocultos na cena base;
+os sprites próprios dos itens e personagens continuam visíveis. O indicador
+desaparece quando a interação fica indisponível, como após coletar um item.
+
+Os títulos de interação usam branco com contorno escuro e sombra para leitura
+sobre os pisos. O nome e o aviso do jogador também têm contorno. A exclamação
+dos restos de comida fica acima do sprite na bancada. A interação do graveto
+da fase 2 mostra `assets/props/stick.svg`, reutilizado na animação de arremesso.
 - `features/ui/phase_ui.tscn`: HUD e diálogos com Label, Button e containers nativos.
 - `features/ui/phase_theme.tres`: aparência compartilhada da interface.
 - `features/ui/transition.tscn`: fade independente.
@@ -177,7 +264,13 @@ A UI também oferece `configure_phase()`, `update_overview()` e `show_choices()`
 As escolhas emitem `choice_selected(id)`; a UI não decide o resultado. O componente
 `features/tob/follow_component.gd` recebe ator e alvo, sem conhecer as regras da fase.
 
-Na rua, `Scenery/Facade` e `Scenery/Roof` possuem filhos `Body/Collision` (`StaticBody2D` + `CollisionPolygon2D`) com os mesmos contornos dos visuais. Ao editar esses polígonos, ajuste também seus contornos de colisão. O ambiente inativo fica fora da simulação física para não bloquear o jogador no outro cenário.
+A casa externa usa o sprite do pack Cozy Town em
+`features/props/house_exterior.tscn`, instanciado em `Scenery/HouseBuilding`.
+O visual usa AtlasTexture e escala 4×; a porta mantém a interação existente.
+`Facade/Collision` e `Roof/Collision` definem os contornos que bloqueiam movimento,
+com corpos estáticos em escala 1×. Ajuste esses polígonos ao trocar o visual.
+O ambiente inativo fica fora da simulação física para não bloquear o jogador no
+outro cenário. Origem: [assets/cozy_town/README.md](assets/cozy_town/README.md).
 
 ## Reutilizar a cutscene em outras fases
 
@@ -224,6 +317,14 @@ Essa mudança não substitui os visuais da rua ou o sprite de Tob na gameplay.
 `godot --headless --path . --script tests/campaign_smoke.gd`
 
 `godot --headless --path . --script tests/resolution_smoke.gd`
+
+`godot --headless --path . --script tests/house_interior_smoke.gd`
+
+`godot --headless --path . --script tests/plaza_smoke.gd`
+
+`godot --headless --path . --script tests/clinic_smoke.gd`
+
+`godot --headless --path . --script tests/doghouse_persistence_smoke.gd`
 
 O teste verifica as colisões da fachada e do telhado, a desativação da física do ambiente oculto, portas e escolhas, preservação do inventário, recompensas de 1/2 corações, reinício e carregamento independente das subcenas.
 

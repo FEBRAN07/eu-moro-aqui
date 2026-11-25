@@ -9,6 +9,7 @@ créditos quando definidos pela equipe.
 | Destino | Origem dentro de `Sprites EMA` |
 | --- | --- |
 | `backgrounds/poste.png` | `Cenários /poste.png` |
+| `backgrounds/poste_casinha.png` | `Cenários /posteCasinha.png` |
 | `backgrounds/floresta.png` | `Cenários /floresta.png` |
 | `backgrounds/riacho.png` | `Cenários /riacho.png` |
 | `backgrounds/rua.png` | `Cenários /rua.png` |

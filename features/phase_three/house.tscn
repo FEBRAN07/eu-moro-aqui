@@ -11,7 +11,7 @@ visible = false
 [node name="Water" parent="Interactions"]
 visible = false
 [node name="Cloth" parent="Interactions" instance=ExtResource("2")]
-position = Vector2(250, 280)
+position = Vector2(240, 410)
 action_id = &"cloth"
 title = "Pegar pano"
 [node name="Icon" parent="Interactions/Cloth"]
@@ -34,5 +34,5 @@ scale = Vector2(0.55, 0.55)
 [node name="Tob" parent="Interactions" instance=ExtResource("4")]
 unique_name_in_owner = true
 visible = false
-position = Vector2(560, 420)
+position = Vector2(234, 348)
 title = "Tob está abrigado"

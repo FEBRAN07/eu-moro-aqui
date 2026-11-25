@@ -5,7 +5,8 @@
 
 A imagem individual de 32 × 32 pixels usa transparência e não precisa de recorte
 AtlasTexture. Em `house.tscn`, `Interactions/Leftovers/FoodSprite` a exibe com
-escala 2 × e filtro nearest, preservando o pixel art. O título e o indicador de
+escala 1,5 × e filtro nearest, após a redução de 25% solicitada para os itens.
+O título e o indicador de
 interação permanecem; os visuais provisórios foram ocultados apenas nesse objeto.
 
 O sprite representa restos de comida humana no protótipo. A regra continua sendo

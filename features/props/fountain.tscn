@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://du0d1nk420qdp"]
+
+[ext_resource type="Texture2D" uid="uid://c423bjspsnu7a" path="res://assets/cozy_town/free_version.png" id="1"]
+
+[sub_resource type="AtlasTexture" id="Fountain"]
+atlas = ExtResource("1")
+region = Rect2(133, 4, 38, 28)
+
+[node name="Fountain" type="Node2D" unique_id=764023906]
+texture_filter = 1
+
+[node name="Visual" type="Sprite2D" parent="." unique_id=174598669]
+position = Vector2(54, 31.5)
+scale = Vector2(5.25, 4.718)
+texture = SubResource("Fountain")
+
+[node name="Body" type="StaticBody2D" parent="." unique_id=1197918286]
+collision_mask = 0
+
+[node name="Collision" type="CollisionPolygon2D" parent="Body" unique_id=1251973705]
+position = Vector2(97.96332, 103.02941)
+scale = Vector2(1.7164801, 2.3043814)
+polygon = PackedVector2Array(-76.06761, -29.786606, -61.067616, -53.786617, -25.067646, -59.786617, 10.932362, -53.786617, 25.932362, -29.786606, 10.932362, -5.786606, -25.067646, 0.21339417, -61.067616, -5.786606)

@@ -19,7 +19,8 @@ enum State { INTRO, TRAVEL, EXPLORE, CHOICE, FEEDBACK, PLAYING, THROWING, COMPLE
 @onready var route: Node2D = plaza.get_node("%Route")
 @onready var companion: EMAInteractable = plaza.get_node("%Tob")
 @onready var follow: EMAFollowComponent = plaza.get_node("%Follow")
-@onready var stick: Line2D = house.get_node("%Stick")
+@onready var stick: Sprite2D = house.get_node("%Stick")
+@onready var stick_item: Sprite2D = house.get_node("Interactions/WindowAction/StickSprite")
 var state := State.INTRO
 var affection := 0
 var route_index := 0
@@ -48,6 +49,7 @@ func _restart() -> void:
 	state = State.INTRO
 	follow.following = false
 	stick.hide()
+	stick_item.show()
 	for point in route.get_children():
 		point.modulate = Color.WHITE
 	for area in [street, house, plaza]:
@@ -91,6 +93,7 @@ func _on_covered() -> void:
 		area.set_active(area == _pending_area)
 	_active_area = _pending_area
 	player.walk_bounds = _active_area.walk_bounds
+	$WorldCamera.frame_environment(_active_area)
 	player.global_position = _active_area.spawn.global_position
 	if _active_area == plaza:
 		companion.position = Vector2(250, 470)
@@ -153,11 +156,14 @@ func _feedback(title: String, message: String, tone: EMAPhaseUI.Feedback = EMAPh
 func _throw_stick() -> void:
 	state = State.THROWING
 	player.set_enabled(false)
-	stick.position = Vector2(360, 260)
+	stick.position = (stick.get_parent() as Node2D).to_local(stick_item.global_position)
+	stick_item.hide()
 	stick.modulate.a = 1.0
 	stick.show()
 	_throw_tween = create_tween()
-	_throw_tween.tween_property(stick, "position", Vector2(500, 200), 0.6).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	var window: Node2D = house.get_node("Scenery/Interior/Window")
+	var destination := (stick.get_parent() as Node2D).to_local(window.global_position)
+	_throw_tween.tween_property(stick, "position", destination, 0.6).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	_throw_tween.tween_property(stick, "modulate:a", 0.0, 0.2)
 	_throw_tween.tween_callback(func() -> void:
 		stick.hide()

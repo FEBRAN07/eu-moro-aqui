@@ -3,11 +3,15 @@ class_name EMACutscene
 ## Presents story data only; the phase decides what happens after finished.
 signal finished
 @export var preview_data: EMACutsceneData
+## Runtime substitutions supplied by the owner; shared story Resources stay immutable.
+var background_replacements: Dictionary[Texture2D, Texture2D] = {}
 @onready var screen: Control = %Screen
 @onready var background: TextureRect = %Background
 @onready var overlays: Control = %Overlays
 @onready var chapter: Label = %Chapter
 @onready var speaker: Label = %Speaker
+@onready var dialogue_panel: PanelContainer = $Screen/Layout/Stack/DialoguePanel
+@onready var _default_speaker_color: Color = speaker.get_theme_color("font_color")
 @onready var dialogue: RichTextLabel = %Dialogue
 @onready var progress: Label = %Progress
 @onready var next_button: Button = %NextButton
@@ -27,7 +31,7 @@ func play(data: EMACutsceneData) -> void:
 	_data = data
 	_index = 0
 	playing = true
-	background.texture = data.background
+	background.texture = background_replacements.get(data.background, data.background)
 	_set_overlays(data.overlays)
 	chapter.text = data.title
 	next_button.disabled = false
@@ -55,10 +59,13 @@ func dismiss() -> void:
 func _show_line() -> void:
 	var entry := _data.lines[_index]
 	if entry.background:
-		background.texture = entry.background
+		background.texture = background_replacements.get(entry.background, entry.background)
 	if entry.clear_overlays or not entry.overlays.is_empty():
 		_set_overlays(entry.overlays)
 	speaker.text = entry.speaker
+	var variation := EMADialogueStyle.variation_for(entry.speaker)
+	dialogue_panel.theme_type_variation = variation if not variation.is_empty() else &"CutscenePanel"
+	speaker.add_theme_color_override("font_color", Color.WHITE if not variation.is_empty() else _default_speaker_color)
 	dialogue.text = entry.text
 	dialogue.scroll_to_line(0)
 	progress.text = "%d / %d" % [_index + 1, _data.lines.size()]

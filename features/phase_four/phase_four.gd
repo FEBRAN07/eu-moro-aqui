@@ -90,6 +90,7 @@ func _on_covered() -> void:
 		area.set_active(area == _pending_area)
 	_active_area = _pending_area
 	player.walk_bounds = _active_area.walk_bounds
+	$WorldCamera.frame_environment(_active_area)
 	player.global_position = _active_area.spawn.global_position
 	if _intro_transition:
 		_intro_transition = false
@@ -146,7 +147,7 @@ func _show_adult_choices() -> void:
 	_choice_context = &"adult"
 	state = State.CHOICE
 	player.set_enabled(false)
-	ui.show_choices("Vamos ajudar Tob", "Você chama a mãe: Temos que levar o Tob no médico.", [{"id": &"guidance", "text": "Pedir orientação"}, {"id": &"appointment", "text": "Ir ao veterinário"}, {"id": &"cancel", "text": "Explorar"}])
+	ui.show_dialogue_choices("Criança", "Temos que levar o Tob no médico.", [{"id": &"guidance", "text": "Pedir orientação"}, {"id": &"appointment", "text": "Ir ao veterinário"}, {"id": &"cancel", "text": "Explorar"}])
 
 func _choose(id: StringName) -> void:
 	if state != State.CHOICE:
@@ -156,11 +157,11 @@ func _choose(id: StringName) -> void:
 			&"guidance":
 				veterinary_guidance = true
 				street_mother.show()
-				_feedback("Orientação antes de medicar", content.guidance)
+				_dialogue("Mãe", content.guidance)
 			&"appointment":
 				adult_accompanies = true
 				street_mother.show()
-				_feedback("Vamos à clínica", content.referral)
+				_dialogue("Mãe", content.referral)
 			_: _resume()
 	else:
 		match id:
@@ -190,6 +191,11 @@ func _feedback(title: String, message: String, tone: EMAPhaseUI.Feedback = EMAPh
 	state = State.FEEDBACK
 	player.set_enabled(false)
 	ui.show_message(title, message, "Continuar", tone)
+
+func _dialogue(speaker: String, message: String) -> void:
+	state = State.FEEDBACK
+	player.set_enabled(false)
+	ui.show_dialogue(speaker, message)
 
 func _complete(points: int, message: String) -> void:
 	if state == State.COMPLETE:

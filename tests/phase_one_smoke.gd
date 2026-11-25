@@ -19,21 +19,25 @@ func _run() -> void:
 	_check(phase.state == phase.State.EXPLORE, "Intro must enable exploration.")
 	await physics_frame
 	await physics_frame
+	var building: Node2D = phase.street.get_node("Scenery/HouseBuilding")
+	var visual: Sprite2D = building.get_node("Visual")
+	_check(visual.texture is AtlasTexture and visual.texture.region == Rect2(0, 0, 96, 96), "House must use the selected Cozy Town sprite.")
+	_check(visual.scale == Vector2(4, 4) and building.scale == Vector2.ONE, "Only the house visual should be scaled; physics stays at unit scale.")
 	for polygon_name: String in ["Facade", "Roof"]:
-		var visual: Polygon2D = phase.street.get_node("Scenery/" + polygon_name)
-		var collision: CollisionPolygon2D = visual.get_node("Body/Collision")
-		_check(collision.polygon == visual.polygon, polygon_name + " collision must match its visual contour.")
+		var body: StaticBody2D = building.get_node(polygon_name)
+		_check(body.get_node("Collision").polygon.size() >= 4 and body.scale == Vector2.ONE, polygon_name + " must have an unscaled collision contour.")
 	_check(phase.player.test_move(Transform2D(0.0, Vector2(317, 420)), Vector2(0, -140)), "Facade must block movement from the front.")
-	_check(phase.player.test_move(Transform2D(0.0, Vector2(630, 220)), Vector2(-120, 0)), "Facade must block movement from the right.")
-	_check(phase.player.test_move(Transform2D(0.0, Vector2(40, 220)), Vector2(120, 0)), "Facade must block movement from the left.")
+	_check(phase.player.test_move(Transform2D(0.0, Vector2(520, 270)), Vector2(-100, 0)), "Facade must block movement from the right.")
+	_check(phase.player.test_move(Transform2D(0.0, Vector2(100, 270)), Vector2(100, 0)), "Facade must block movement from the left.")
+	_check(not phase.player.test_move(Transform2D(0.0, Vector2(520, 270)), Vector2(0, 40)), "Space beside the narrower house must remain walkable.")
 	# Above the facade, this swept feet shape can only hit the triangular roof.
-	_check(phase.player.test_move(Transform2D(0.0, Vector2(610, 82)), Vector2(-55, 0)), "Roof must block movement along its sloping edge.")
+	_check(phase.player.test_move(Transform2D(0.0, Vector2(120, 120)), Vector2(100, 0)), "Roof must block movement along its sloping edge.")
 	phase.player.position = Vector2(317, 420)
 	Input.action_press(&"move_up")
 	for frame in range(35):
 		await physics_frame
 	Input.action_release(&"move_up")
-	_check(phase.player.position.y >= 355.9 and phase.player.position.y < 365, "Walking upwards must stop at the facade, not enter it.")
+	_check(phase.player.position.y >= 351.9 and phase.player.position.y < 361, "Walking upwards must stop at the facade, not enter it.")
 	_check(phase.street.target_at(phase.player.position).action_id == &"door", "Door must remain reachable outside the facade.")
 	var initial: Vector2 = phase.player.position
 	Input.action_press(&"move_right")
@@ -55,17 +59,29 @@ func _run() -> void:
 		_check(bowl.texture_filter == CanvasItem.TEXTURE_FILTER_NEAREST, "Bowl sprites must preserve pixel art filtering.")
 		_check(not item.get_node("Icon").visible and not item.get_node("Token").visible and not item.get_node("Outline").visible, "Bowl must replace the placeholder icon.")
 	var leftovers: EMAInteractable = phase.house.get_node("Interactions/Leftovers")
+	var item_labels: Array[Rect2] = []
+	for item_name in ["Leftovers", "Food", "Water"]:
+		var title: Label = phase.house.get_node("Interactions/" + item_name + "/Title")
+		var bounds := title.get_global_rect().grow(title.get_theme_constant("outline_size") + title.get_theme_constant("shadow_offset_x"))
+		for previous in item_labels:
+			_check(not bounds.intersects(previous), "Food-item labels, including their outlines, must not overlap.")
+		item_labels.append(bounds)
 	var food_sprite: Sprite2D = leftovers.get_node("FoodSprite")
+	var indicator: Label = leftovers.get_node("Indicator")
+	var art_top: float = food_sprite.position.y + food_sprite.get_rect().position.y * food_sprite.scale.y
+	var indicator_bottom: float = indicator.position.y + indicator.size.y + indicator.get_theme_constant("outline_size") + indicator.get_theme_constant("shadow_offset_y")
+	_check(indicator_bottom < art_top, "Leftovers exclamation, including its outline and shadow, must sit above the food sprite.")
 	_check(food_sprite.texture != null and food_sprite.texture.get_size() == Vector2(32, 32), "Leftovers must display the imported cooked beef sprite.")
-	_check(food_sprite.texture_filter == CanvasItem.TEXTURE_FILTER_NEAREST and food_sprite.scale == Vector2(2, 2), "Leftovers must preserve pixel art with nearest filtering and integer scaling.")
+	_check(food_sprite.texture_filter == CanvasItem.TEXTURE_FILTER_NEAREST and food_sprite.scale == Vector2(1.5, 1.5), "Leftovers must use nearest filtering and the requested 25% visual reduction.")
+	_check(phase.house.get_node("Interactions/Food/Bowl").scale == Vector2(1.125, 1.125) and phase.house.get_node("Interactions/Water/Bowl").scale == Vector2(2.25, 2.25), "Both bowls must also be 25% smaller relative to the house.")
 	_check(not leftovers.get_node("Icon").visible and not leftovers.get_node("Token").visible and not leftovers.get_node("Outline").visible, "Cooked beef must replace the leftovers placeholder.")
-	phase.player.position = Vector2(184, 244)
+	phase.player.position = phase.house.get_node("Interactions/Leftovers").position
 	phase.player.interaction_requested.emit()
 	_check(not phase.has_food and phase.affection == 0, "Bad choice cannot grant food or hearts.")
 	_check(phase.state == phase.State.FEEDBACK and phase.ui.body.text == phase.content.bad_choice, "Cooked beef interaction must retain educational feedback.")
 	_check(phase.ui.modal.theme_type_variation == &"ErrorMessage", "Incorrect food choice must display a red message.")
 	phase.ui.advance_requested.emit()
-	phase.player.position = Vector2(452, 244)
+	phase.player.position = phase.house.get_node("Interactions/Water").position
 	phase.player.interaction_requested.emit()
 	_check(phase.ui.modal.theme_type_variation == &"SuccessMessage", "Collecting water must display a green message.")
 	phase.ui.advance_requested.emit()
@@ -81,11 +97,11 @@ func _run() -> void:
 	phase.player.position = Vector2(317, 385)
 	phase.player.interaction_requested.emit()
 	await phase.transition.finished
-	phase.player.position = Vector2(318, 244)
+	phase.player.position = phase.house.get_node("Interactions/Food").position
 	phase.player.interaction_requested.emit()
 	_check(phase.ui.modal.theme_type_variation == &"SuccessMessage", "Collecting proper food must display a green message.")
 	phase.ui.advance_requested.emit()
-	_check(phase.house.target_at(Vector2(318, 244)) == null, "Collected item must no longer be selectable.")
+	_check(phase.house.target_at(phase.house.get_node("Interactions/Food").position) == null, "Collected item must no longer be selectable.")
 	phase.player.position = Vector2(415, 500)
 	phase.player.interaction_requested.emit()
 	await phase.transition.finished
@@ -101,7 +117,7 @@ func _run() -> void:
 	phase.player.position = Vector2(317, 385)
 	phase.player.interaction_requested.emit()
 	await phase.transition.finished
-	phase.player.position = Vector2(318, 244)
+	phase.player.position = phase.house.get_node("Interactions/Food").position
 	phase.player.interaction_requested.emit()
 	phase.ui.advance_requested.emit()
 	phase.player.position = Vector2(415, 500)

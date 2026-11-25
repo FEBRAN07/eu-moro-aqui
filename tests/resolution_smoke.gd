@@ -90,6 +90,14 @@ func _run() -> void:
 				await phase.transition.finished
 			await _layout()
 			var gameplay := Rect2(0, 0, sidebar.get_global_rect().position.x, 512)
+			var camera: Camera2D = phase.get_node("WorldCamera")
+			if area == phase.house:
+				_check(camera.zoom.x > 0.9, "Interior must occupy more screen space than the previous 0.79 zoom.")
+				var top_left: Vector2 = area.get_global_transform_with_canvas() * Vector2(48, 96)
+				var bottom_right: Vector2 = area.get_global_transform_with_canvas() * Vector2(816, 624)
+				_check(gameplay.grow(1).encloses(Rect2(top_left, bottom_right - top_left)), "Enlarged room must fit beside the HUD without clipping its walls or door.")
+			else:
+				_check(is_equal_approx(camera.zoom.x, 512.0 / 648.0), "Returning outdoors must restore the original map framing.")
 			for target: EMAInteractable in area.interactions.get_children():
 				if not target.visible:
 					continue

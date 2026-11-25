@@ -1,10 +1,13 @@
 extends Node2D
-## Session owner: retains affection across phases, without a global singleton.
+## Session owner: retains affection and world changes across phases.
 @export var phases: Array[PackedScene] = []
+@export var street_background: Texture2D
+@export var doghouse_background: Texture2D
 @onready var transition: EMATransition = %CampaignTransition
 var current_phase: Node
 var phase_index := 0
 var total_affection := 0
+var doghouse_built := false
 var _pending_index := 0
 var _changing := false
 
@@ -22,9 +25,19 @@ func _load_phase() -> void:
 		current_phase.starting_affection = total_affection
 	current_phase.next_phase_requested.connect(_request_next)
 	current_phase.phase_completed.connect(_record_reward)
+	if current_phase.has_signal("doghouse_assembled"):
+		current_phase.doghouse_assembled.connect(_remember_doghouse)
+	if doghouse_built:
+		var presenter: EMACutscene = current_phase.get_node("%Cutscene")
+		presenter.background_replacements[street_background] = doghouse_background
 	if _changing:
 		current_phase.process_mode = Node.PROCESS_MODE_DISABLED
 	add_child(current_phase)
+	var street: EMAEnvironment = current_phase.get_node("%Street")
+	street.get_node("Scenery/Doghouse").visible = doghouse_built
+
+func _remember_doghouse() -> void:
+	doghouse_built = true
 
 func _record_reward(points: int) -> void:
 	# Assign the total, rather than accumulating signals that could be repeated.
@@ -37,6 +50,7 @@ func _request_next() -> void:
 	_pending_index = (phase_index + 1) % phases.size()
 	if _pending_index == 0:
 		total_affection = 0
+		doghouse_built = false
 	current_phase.process_mode = Node.PROCESS_MODE_DISABLED
 	transition.play()
 

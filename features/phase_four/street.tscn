@@ -1,26 +1,38 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene format=3 uid="uid://dido2gw47pbjj"]
+
 [ext_resource type="PackedScene" path="res://features/environments/street.tscn" id="1"]
-[ext_resource type="PackedScene" path="res://features/interaction/interactable.tscn" id="2"]
+[ext_resource type="PackedScene" uid="uid://b7ep4gt5ln7fi" path="res://features/interaction/interactable.tscn" id="2"]
 [ext_resource type="PackedScene" path="res://features/npc/adult.tscn" id="3"]
 [ext_resource type="Texture2D" path="res://assets/pets/water_bowl.tres" id="4"]
-[node name="Street" instance=ExtResource("1")]
+[ext_resource type="SpriteFrames" path="res://features/phase_five/tob_resting.tres" id="5"]
+
+[node name="Street" unique_id=2096289397 instance=ExtResource("1")]
 display_name = "Rua — após a chuva"
-[node name="Tob" parent="Interactions"]
+
+[node name="WaterBowl" type="Sprite2D" parent="Scenery" index="4" unique_id=1751401524]
 unique_name_in_owner = true
-title = "Cuidar de Tob"
+visible = false
+texture_filter = 1
+position = Vector2(650, 460)
+scale = Vector2(2, 2)
+texture = ExtResource("4")
+
+[node name="Tob" parent="Interactions" index="1"]
+unique_name_in_owner = true
 modulate = Color(0.8, 0.82, 0.85, 1)
-[node name="ClinicGate" parent="Interactions" instance=ExtResource("2")]
+title = "Cuidar de Tob"
+
+[node name="Visual" parent="Interactions/Tob"]
+sprite_frames = ExtResource("5")
+animation = &"rest"
+autoplay = "rest"
+
+[node name="ClinicGate" parent="Interactions" index="2" unique_id=271445619 instance=ExtResource("2")]
 position = Vector2(560, 570)
 action_id = &"clinic"
 title = "Ir à clínica com adulto"
-[node name="Mother" parent="Interactions" instance=ExtResource("3")]
+
+[node name="Mother" parent="Interactions" index="3" unique_id=778510433 instance=ExtResource("3")]
 unique_name_in_owner = true
 visible = false
 position = Vector2(620, 440)
-[node name="WaterBowl" type="Sprite2D" parent="Scenery"]
-unique_name_in_owner = true
-visible = false
-position = Vector2(760, 460)
-texture_filter = 1
-scale = Vector2(2, 2)
-texture = ExtResource("4")

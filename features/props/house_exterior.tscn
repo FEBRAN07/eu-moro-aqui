@@ -1,0 +1,27 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/cozy_town/free_version.png" id="1"]
+
+[sub_resource type="AtlasTexture" id="House"]
+atlas = ExtResource("1")
+region = Rect2(0, 0, 96, 96)
+
+[node name="HouseExterior" type="Node2D"]
+texture_filter = 1
+
+[node name="Visual" type="Sprite2D" parent="."]
+scale = Vector2(4, 4)
+texture = SubResource("House")
+centered = false
+
+[node name="Facade" type="StaticBody2D" parent="."]
+collision_mask = 0
+
+[node name="Collision" type="CollisionPolygon2D" parent="Facade"]
+polygon = PackedVector2Array(36, 208, 340, 208, 328, 368, 44, 368)
+
+[node name="Roof" type="StaticBody2D" parent="."]
+collision_mask = 0
+
+[node name="Collision" type="CollisionPolygon2D" parent="Roof"]
+polygon = PackedVector2Array(12, 212, 24, 108, 184, 28, 344, 112, 360, 212)

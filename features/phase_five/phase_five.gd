@@ -101,6 +101,7 @@ func _activate_area(area: EMAEnvironment) -> void:
 	house.set_active(area == house)
 	_active_area = area
 	player.walk_bounds = area.walk_bounds
+	$WorldCamera.frame_environment(area)
 	player.global_position = area.spawn.global_position
 
 func _on_covered() -> void:
@@ -171,7 +172,7 @@ func _interact() -> void:
 				_choice_context = &"adult"
 				state = State.CHOICE
 				player.set_enabled(false)
-				ui.show_choices("Uma família para Tob", "Mãe, deixa o Tob morar conosco", [{"id": &"adopt", "text": "Pedir adoção"}, {"id": &"cancel", "text": "Explorar"}])
+				ui.show_dialogue_choices("Criança", "Mãe, deixa o Tob morar conosco", [{"id": &"adopt", "text": "Pedir adoção"}, {"id": &"cancel", "text": "Explorar"}])
 		&"tob":
 			if _active_area == house:
 				_feedback("Tob está acolhido", "Agora fale com a mãe e peça que Tob faça parte da família.")

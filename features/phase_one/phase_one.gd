@@ -123,6 +123,7 @@ func _set_area(area: EMAEnvironment) -> void:
 	street.set_active(area == street)
 	house.set_active(area == house)
 	player.walk_bounds = area.walk_bounds
+	$WorldCamera.frame_environment(area)
 	player.global_position = area.spawn.global_position
 	_refresh_ui()
 

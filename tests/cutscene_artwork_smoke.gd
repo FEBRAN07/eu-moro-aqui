@@ -52,6 +52,30 @@ func _run() -> void:
 	presenter.play(data)
 	_check(presenter.background.texture == background and presenter.overlays.get_child_count() == 1, "Replay must restore defaults without leaking prior layers.")
 	_check(data.overlays.size() == 1 and data.lines[1].overlays.size() == 2, "Presentation must not mutate authored Resources.")
+	var alternate := GradientTexture2D.new()
+	var alternate_second := GradientTexture2D.new()
+	presenter.background_replacements[background] = alternate
+	presenter.background_replacements[second_background] = alternate_second
+	presenter.play(data)
+	_check(presenter.background.texture == alternate and presenter.overlays.get_child(0).texture == actor, "World-state backdrop substitutions must preserve foreground characters.")
+	presenter.advance()
+	_check(presenter.background.texture == alternate_second, "Backdrop substitutions must also apply to per-line artwork.")
+	_check(data.background == background and data.lines[1].background == second_background, "Runtime substitutions must leave shared story Resources intact.")
+	presenter.background_replacements.clear()
+	presenter.play(data)
+	_check(presenter.background.texture == background, "Clearing substitutions must restore the original artwork on replay.")
+	var conversation := EMACutsceneData.new()
+	for name: String in ["Criança", "Mãe", "Narrador"]:
+		var line := EMACutsceneLine.new()
+		line.speaker = name
+		line.text = "Fala de " + name
+		conversation.lines.append(line)
+	presenter.play(conversation)
+	_check((presenter.dialogue_panel.get_theme_stylebox("panel") as StyleBoxFlat).bg_color.is_equal_approx(Color(Color("#004D00"), 0.75)), "Child cutscene dialogue must use #004D00.")
+	presenter.advance()
+	_check(presenter.speaker.text == "Mãe" and (presenter.dialogue_panel.get_theme_stylebox("panel") as StyleBoxFlat).bg_color.is_equal_approx(Color(Color("#4D1966"), 0.75)), "Advancing must show the mother's separate purple dialogue.")
+	presenter.advance()
+	_check(presenter.dialogue_panel.theme_type_variation == &"CutscenePanel", "Narration must restore the standard cutscene style.")
 	for phase_path: String in ["res://features/phase_one/intro_cutscene.tres", "res://features/phase_two/intro_cutscene.tres"]:
 		var authored := load(phase_path) as EMACutsceneData
 		_check(authored.background.resource_path.begins_with("res://assets/team/"), "Intros must use the students' imported artwork.")

@@ -3,6 +3,7 @@ class_name EMAEnvironment
 
 @export var display_name := "Rua"
 @export var walk_bounds := Rect2(38, 125, 792, 449)
+@export var camera_frame := Rect2(0, 0, 890, 648)
 @onready var spawn: Marker2D = %Spawn
 @onready var interactions: Node2D = %Interactions
 

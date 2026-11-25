@@ -71,8 +71,8 @@ func _run() -> void:
 	_interact(phase, Vector2(570, 400))
 	_check(phase.state == phase.State.FEEDBACK and not phase.adopted, "Adoption must require bringing Tob inside first.")
 	phase.ui.advance_requested.emit()
-	_interact(phase, Vector2(250, 280))
-	_check(phase.has_bed and phase.house.target_at(Vector2(250, 280)) == null, "Bed and blankets must be collectible once.")
+	_interact(phase, phase.house.get_node("Interactions/BedItem").position)
+	_check(phase.has_bed and phase.house.target_at(phase.house.get_node("Interactions/BedItem").position) == null, "Bed and blankets must be collectible once.")
 	phase.ui.advance_requested.emit()
 	_interact(phase, Vector2(415, 500))
 	await phase.transition.finished
@@ -91,7 +91,7 @@ func _run() -> void:
 	phase.player.interaction_requested.emit()
 	await phase.transition.finished
 	_check(phase.welcomed and phase.indoor_tob.visible and not phase.carried_tob.visible and phase.affection == 0, "Arrival must place Tob indoors but still require the adoption request.")
-	_interact(phase, Vector2(440, 420))
+	_interact(phase, phase.indoor_tob.position)
 	_check(phase.state == phase.State.FEEDBACK and phase.affection == 0, "Petting indoors cannot bypass the adult's adoption conversation.")
 	phase.ui.advance_requested.emit()
 	_interact(phase, Vector2(570, 400))

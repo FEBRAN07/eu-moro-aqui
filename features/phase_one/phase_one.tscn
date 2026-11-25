@@ -4,7 +4,7 @@
 [ext_resource type="PackedScene" path="res://features/environments/street.tscn" id="2"]
 [ext_resource type="PackedScene" uid="uid://dol4u1a1u6a1f" path="res://features/environments/house.tscn" id="3"]
 [ext_resource type="PackedScene" path="res://features/player/player.tscn" id="4"]
-[ext_resource type="PackedScene" path="res://features/ui/phase_ui.tscn" id="5"]
+[ext_resource type="PackedScene" uid="uid://dnffbntl0ea3p" path="res://features/ui/phase_ui.tscn" id="5"]
 [ext_resource type="PackedScene" path="res://features/ui/transition.tscn" id="6"]
 [ext_resource type="Resource" path="res://features/phase_one/phase_content.tres" id="7"]
 [ext_resource type="PackedScene" uid="uid://by7xdl2jgwjdq" path="res://features/cutscene/cutscene.tscn" id="8"]
@@ -15,7 +15,7 @@
 script = ExtResource("1")
 content = ExtResource("7")
 
-[node name="WorldCamera" parent="." instance=ExtResource("10")]
+[node name="WorldCamera" parent="." unique_id=1607087303 instance=ExtResource("10")]
 
 [node name="Environments" type="Node2D" parent="." unique_id=1238489600]
 

@@ -3,6 +3,7 @@ extends Node2D
 signal affection_changed(total: int)
 signal phase_completed(affection: int)
 signal next_phase_requested
+signal doghouse_assembled
 enum State { INTRO, TRAVEL, EXPLORE, CHOICE, FEEDBACK, COMPLETE }
 @export var content: EMAPhaseThreeContent
 @export var starting_affection := 0
@@ -95,6 +96,7 @@ func _on_covered() -> void:
 	house.set_active(_pending_area == house)
 	_active_area = _pending_area
 	player.walk_bounds = _active_area.walk_bounds
+	$WorldCamera.frame_environment(_active_area)
 	player.global_position = _active_area.spawn.global_position
 	if _bringing_inside:
 		tob.hide()
@@ -165,6 +167,7 @@ func _choose(id: StringName) -> void:
 				cloth.hide()
 				cloth_placed = false
 				doghouse.show()
+				doghouse_assembled.emit()
 				tob.hide()
 				_complete(1, content.kennel_result)
 		&"indoors":

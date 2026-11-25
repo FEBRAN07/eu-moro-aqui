@@ -26,9 +26,9 @@ func _run() -> void:
 	await _intro(first)
 	_interact(first, Vector2(317, 385))
 	await first.transition.finished
-	_interact(first, Vector2(318, 244))
+	_interact(first, first.house.get_node("Interactions/Food").position)
 	first.ui.advance_requested.emit()
-	_interact(first, Vector2(452, 244))
+	_interact(first, first.house.get_node("Interactions/Water").position)
 	first.ui.advance_requested.emit()
 	_interact(first, Vector2(415, 500))
 	await first.transition.finished
@@ -66,6 +66,8 @@ func _run() -> void:
 	await game.transition.finished
 	_check(game.phase_index == 3 and game.total_affection == 5, "Fourth phase must preserve affection from the first three phases.")
 	var fourth: Node = game.current_phase
+	_check(not game.doghouse_built and not fourth.street.get_node("Scenery/Doghouse").visible, "Choosing indoor shelter must not create a doghouse in later phases.")
+	_check(fourth.cutscene.background.texture == fourth.content.intro_cutscene.background, "Without assembly, cutscenes must keep the street without a doghouse.")
 	_check(fourth.starting_affection == 5 and fourth.cutscene.playing, "Care phase must start with its own cutscene.")
 	await _intro(fourth)
 	_interact(fourth, Vector2(317, 385))
@@ -85,6 +87,7 @@ func _run() -> void:
 	await game.transition.finished
 	_check(game.phase_index == 4 and game.total_affection == 7, "Final phase must preserve prior affection.")
 	var fifth: Node = game.current_phase
+	_check(not fifth.street.get_node("Scenery/Doghouse").visible, "Final phase must omit a doghouse that was never assembled.")
 	_check(fifth.starting_affection == 7 and fifth.cutscene.playing, "Final phase must start with its silent intro.")
 	await _intro(fifth)
 	_interact(fifth, Vector2(720, 440))

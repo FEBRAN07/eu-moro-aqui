@@ -64,9 +64,9 @@ func _run() -> void:
 	phase.ui.advance_requested.emit()
 	_interact(phase, Vector2(317, 385))
 	await phase.transition.finished
-	_check(phase.house.target_at(Vector2(184, 244)) == null, "Irrelevant food items must remain hidden and unavailable.")
-	_interact(phase, Vector2(452, 244))
-	_check(phase.has_water and phase.house.target_at(Vector2(452, 244)) == null, "Water must be collectible only once.")
+	_check(phase.house.target_at(phase.house.get_node("Interactions/Leftovers").position) == null, "Irrelevant food items must remain hidden and unavailable.")
+	_interact(phase, phase.house.get_node("Interactions/Water").position)
+	_check(phase.has_water and phase.house.target_at(phase.house.get_node("Interactions/Water").position) == null, "Water must be collectible only once.")
 	phase.ui.advance_requested.emit()
 	_interact(phase, Vector2(415, 500))
 	await phase.transition.finished
@@ -77,7 +77,10 @@ func _run() -> void:
 	phase.ui.advance_requested.emit()
 	_interact(phase, Vector2(317, 385))
 	await phase.transition.finished
-	_choice(phase, Vector2(570, 400), 0)
+	_interact(phase, Vector2(570, 400))
+	_check(phase.ui.heading.text == "Criança" and phase.ui.modal.theme_type_variation == &"ChildDialoguePanel", "Child request must have its own green dialogue box.")
+	phase.ui.choice_buttons[0].pressed.emit()
+	_check(phase.ui.heading.text == "Mãe" and phase.ui.modal.theme_type_variation == &"MotherDialoguePanel" and phase.ui.body.text == phase.content.guidance, "Mother guidance must appear separately in purple.")
 	_check(phase.veterinary_guidance and phase.street_mother.visible and phase.affection == 0, "Professional guidance must be obtained via adult dialogue, without an immediate reward.")
 	phase.ui.advance_requested.emit()
 	_interact(phase, Vector2(415, 500))
@@ -94,6 +97,7 @@ func _run() -> void:
 	_interact(phase, Vector2(317, 385))
 	await phase.transition.finished
 	_choice(phase, Vector2(570, 400), 1)
+	_check(phase.ui.heading.text == "Mãe" and phase.ui.body.text == phase.content.referral and not phase.ui.body.text.contains("Você diz:"), "Clinic response must contain only the mother's speech.")
 	_check(phase.adult_accompanies and phase.affection == 0, "Asking the adult for a clinic trip must not complete the phase.")
 	phase.ui.advance_requested.emit()
 	_interact(phase, Vector2(415, 500))

@@ -1,0 +1,19 @@
+[gd_resource type="TileSet" format=3 uid="uid://bwcj7lt8r7qjg"]
+
+[ext_resource type="Texture2D" uid="uid://brlnh4golewpi" path="res://assets/modern_interiors/room_builder_48.png" id="1_1icnq"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_hx0nr"]
+texture = ExtResource("1_1icnq")
+texture_region_size = Vector2i(48, 48)
+4:13/0 = 0
+5:13/0 = 0
+1:7/0 = 0
+1:8/0 = 0
+11:7/0 = 0
+12:7/0 = 0
+11:8/0 = 0
+12:8/0 = 0
+
+[resource]
+tile_size = Vector2i(48, 48)
+sources/0 = SubResource("TileSetAtlasSource_hx0nr")

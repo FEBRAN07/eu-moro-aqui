@@ -1,0 +1,14 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="SpriteFrames" path="res://features/props/street_lamp_frames.tres" id="1"]
+
+[node name="StreetLamp" type="Node2D"]
+texture_filter = 1
+
+[node name="Visual" type="AnimatedSprite2D" parent="."]
+scale = Vector2(8, 8)
+sprite_frames = ExtResource("1")
+animation = &"idle"
+autoplay = "idle"
+centered = false
+offset = Vector2(-4, -32)

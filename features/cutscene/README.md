@@ -20,6 +20,10 @@ Abra `features/phase_one/intro_cutscene.tres` ou
 Em cada `EMACutsceneLine`:
 
 - **Speaker / Text:** personagem que fala e texto, como antes.
+  Use uma entrada por fala: `Criança` recebe caixa verde `#004D00` e `Mãe`
+  recebe caixa roxa `#4D1966`, com fundo a 75% de opacidade e nome branco. Os demais
+  personagens usam o estilo padrão. Na gameplay, `show_dialogue()` e
+  `show_dialogue_choices()` da UI aplicam a mesma identificação por personagem.
 - **Background:** se preenchido, troca o fundo nessa fala; vazio mantém o anterior.
 - **Overlays:** uma lista preenchida substitui todas as camadas anteriores.
   Uma lista vazia mantém as camadas que já estavam visíveis.
@@ -48,6 +52,11 @@ podem ter as bordas recortadas para preencher o viewport sem deformação. A cai
 de diálogo cobre intencionalmente a parte inferior da arte; margens e fontes
 permanecem adequadas à resolução-base.
 
+O fundo padrão da caixa de diálogo usa 75% de opacidade para deixar a arte aparecer
+atrás das falas. Ajuste o alfa de `CutscenePanel/bg_color` no tema
+`features/ui/phase_theme.tres`. O nome do personagem e o texto do diálogo mantêm a opacidade total. As caixas
+da mãe e da criança também usam fundo a 75% de opacidade na gameplay.
+
 A composição final continua visível após a última fala até o fade da fase chamar
 `dismiss()`. O replay reaplica as imagens iniciais, sem manter camadas da execução
 anterior. Cutscenes antigas que só definem Background continuam funcionando.
@@ -56,6 +65,14 @@ Nesta versão as trocas ocorrem ao avançar as falas, sem crossfade entre imagen
 ou animação dos sprites. Os controles e o fade entre cutscene e gameplay não mudam.
 
 ## Pré-visualização e testes
+
+O apresentador aceita `background_replacements` para substituir fundos durante
+a execução, sem alterar os Resources das falas. A campanha usa essa correspondência
+para mostrar `poste_casinha.png` no lugar de `poste.png` após a montagem da casinha.
+A substituição vale tanto para o fundo inicial quanto para trocas por fala;
+personagens, texto e fundos não relacionados são preservados. Na campanha isso
+afeta as introduções das fases 4/5 e o epílogo temporário da fase 5. Um preview
+isolado não tem o histórico da campanha e usa o fundo original do Resource.
 
 - Fase 1: abrir `features/phase_one/intro_preview.tscn` e executar F6.
 - Fase 2: abrir `features/phase_two/intro_preview.tscn` e executar F6.

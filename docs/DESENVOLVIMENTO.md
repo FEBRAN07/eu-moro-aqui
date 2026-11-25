@@ -103,6 +103,13 @@ compartilhado em runtime: isso mudaria também HUD, botões e cutscene.
 Ao ocultar a mensagem ou abrir uma neutra, a UI restaura o estilo original.
 A cor é complementar; manter o texto explicativo para não depender só dela.
 
+Para falas de personagens, usar `show_dialogue(speaker, message)` ou
+`show_dialogue_choices(speaker, message, options)`, com uma fala por caixa.
+`EMADialogueStyle` associa `Criança` ao verde `#004D00` e `Mãe` ao roxo
+`#4D1966`. As variações ficam no tema e também são usadas pelo apresentador
+de cutscenes a partir de `EMACutsceneLine.speaker`. Cada caixa identifica quem
+fala; mensagens informativas e resultados continuam usando os estilos de feedback.
+
 ## 4. Ciclo recomendado para cada alteração
 
 1. **Inspecionar:** ler os arquivos envolvidos e verificar alterações existentes
@@ -133,6 +140,13 @@ uma cena inteira para uma mudança pontual nem desfazer ajustes não relacionado
 Viewport e tamanho inicial da janela agora usam 1024 × 512, conforme solicitado
 pela equipe de arte. O override antigo de 1152 × 648 também foi atualizado.
 O HUD tem largura de 224 pixels, margens compactas e quebra de linha nos textos.
+Sua apresentação atual mantém objetivo, afeto e controles, além do título discreto
+da fase. Local, inventário textual e dicas auxiliares não aparecem na lateral.
+Objetivo e comandos usam `HUDHighlightPanel` no tema compartilhado, com fundo
+contrastante e borda dourada. O objetivo usa fonte de 20 pixels; os comandos,
+15 pixels, com título de 16. `configure_phase()`, `update_overview()` e
+`update_status()` preservam os argumentos recebidos dos controladores para não
+acoplar a mudança visual às regras, mas a UI usa somente objetivo e afeto.
 O painel de feedback usa âncoras inferiores e reserva espaço para o HUD, sem
 depender de coordenadas fixas como o antigo limite inferior de 622 pixels.
 As cutscenes têm painel e fontes compactos, com arte em tela cheia e diálogo sobreposto.
@@ -168,7 +182,8 @@ espaço para a arte, pontos de interação em coordenadas de tela e limites de m
   remove suas colisões do mundo físico.
 - Obstáculos sólidos usam `StaticBody2D` com `CollisionShape2D` ou
   `CollisionPolygon2D`, não apenas `Polygon2D` ou uma área de interação.
-- Ao editar contornos de `Facade`/`Roof`, atualizar também `Body/Collision`;
+- Ao alterar o exterior da casa, conferir os polígonos `Facade/Collision` e
+  `Roof/Collision` em `features/props/house_exterior.tscn` e o acesso à porta;
   a igualdade dos contornos não é sincronizada automaticamente.
 - Ajustar dimensões da forma de colisão, evitando escalar o nó de colisão.
   Verificar máscaras/camadas, spawn fora de obstáculos e acesso às portas.
@@ -393,7 +408,8 @@ O arquivo [README dos assets](../assets/pets/README.md) registra os detalhes.
 O arquivo individual `27. Cooked beef.png` do pack Food icons foi copiado sem
 modificações para `assets/food/cooked_beef.png`. Por já ser uma imagem isolada
 de 32 × 32 pixels, foi aplicada diretamente a `Interactions/Leftovers/FoodSprite`,
-sem AtlasTexture, com escala inteira 2 × e filtro nearest. Os visuais provisórios
+sem AtlasTexture, inicialmente com escala 2 × e filtro nearest. Após o ajuste
+de proporção dos itens, a escala passou a 1,5×. Os visuais provisórios
 foram ocultados, preservando `action_id = &"leftovers"`, posição, título, indicador
 e orientação educativa, sem conceder ração ou afeto.
 Detalhes de origem e licença pendente estão no [README do asset](../assets/food/README.md).
@@ -419,6 +435,194 @@ A arte das cutscenes é independente e não foi substituída por esta alteraçã
 Origem e licença pendente estão no [README dos cachorros](../assets/dogs/README.md).
 
 ## 8. Ferramentas e limites de verificação
+
+### Casinha persistente na campanha
+
+A casinha vermelha agora é uma instância oculta da rua base, em
+`Scenery/Doghouse`. A fase 3 reutiliza essa instância e emite
+`doghouse_assembled` somente depois de validar a coleta e montar a casinha.
+A campanha é dona de `doghouse_built`, registra o sinal e reaplica a visibilidade
+nas ruas das fases seguintes. A apresentação não é usada como fonte do estado.
+
+A casinha permanece nas fases 4 e 5 e ao entrar/sair da casa ou da clínica.
+
+A posição compartilhada da casinha é `(620, 395)`, à esquerda do poste em x=708.
+A base fica em y=437, inteiramente na grama antes do asfalto que começa em y=445.
+Quando `doghouse_built` está ativo, a campanha configura uma correspondência
+de fundos no apresentador de cutscenes antes do `_ready()` da fase. Assim,
+`poste.png` é substituído pela arte `posteCasinha.png` da equipe, importada como
+`poste_casinha.png`. Isso reflete a construção nas introduções das fases 4/5 e
+no epílogo que retorna à rua, preservando as falas e as camadas de personagens.
+`EMACutscene.background_replacements` também suporta fundos por fala e não
+modifica Resources compartilhados. Reiniciar a campanha descarta a correspondência.
+
+O caminho de abrigo dentro de casa não constrói a casinha. Um reinício completo
+limpa o estado, como já ocorre com o afeto; não há gravação em disco. Uma fase
+executada isoladamente continua iniciando como protótipo independente.
+Paredes e telhado usam tons vermelhos no prefab compartilhado, incluindo o item
+de coleta. O teste `doghouse_persistence_smoke.gd` percorre montagem → fase 4 →
+fase 5 → reinício, conferindo a preservação do cenário e as recompensas normais.
+
+### Interior da casa e composição por ambientes
+
+A primeira versão do interior usava Super Retro World. A pedido do usuário,
+ela foi substituída pelos atlas de 48 pixels de `Modern tiles_Free/Interiors_free`.
+As duas folhas e a licença foram copiadas para `assets/modern_interiors` sem
+alterações. As referências artísticas são `salaTapete.png` e `cozinha.png` da
+pasta da equipe: paredes amarelas, madeira, sofá e tapete verdes. A composição
+adapta essas referências para a perspectiva superior da gameplay.
+
+`features/environments/house_interior.tscn` permanece como cena compartilhada:
+`Floor` e `Walls` são camadas de tiles persistidas, e os móveis são sprites com
+AtlasTexture em nós separados. A sala fica no canto superior esquerdo; a cozinha
+fica à direita, com piso claro próprio, bancadas, fogão e armários. O corredor
+central mantém o spawn e o acesso à saída. A câmera da decoração só fica ativa
+no preview isolado com F6. O sofá é modulado para verde somente no nó visual.
+
+As posições de comida/ração/água foram movidas para a cozinha. Pano e caminha
+ficam à frente da sala; as instâncias internas de Tob ficam sobre o tapete.
+Os identificadores de interação e as regras não mudaram. Os testes de fluxo
+consultam as posições dos nós para acompanhar futuras mudanças de layout.
+O tween do graveto continua usando `Scenery/Interior/Window` como destino.
+
+O teste `tests/house_interior_smoke.gd` carrega as cinco casas, valida os recortes,
+a opacidade dos tiles usados no piso e a organização sala/esquerda e cozinha/direita.
+Ele constrói caminhos com consultas da forma real dos pés do jogador e verifica
+que todas as interações podem ser alcançadas desde o spawn, que os móveis bloqueiam
+movimento e que os locais da mãe/Tob estão livres. A desativação do ambiente deve
+remover suas colisões. O teste complementa fases, campanha e resolução, sem
+substituir a conferência do jogo em uma janela gráfica.
+
+O ajuste seguinte alinhou a porta à abertura sul, com sprite em `(408, 582)`
+e base em y=624; a interação ficou em `(408, 552)`, com título acima e sem o
+círculo provisório. Os ícones de restos/ração/água foram reduzidos em 25%,
+preservando raios e regras. O enquadramento da casa passou para
+`Rect2(24, 96, 816, 544)`, cerca de 19% maior na tela de 1024 × 512.
+
+`EMAEnvironment.camera_frame` pertence aos dados do ambiente. Cada controlador
+chama `WorldCamera.frame_environment()` ao ativar o cenário, durante o fade.
+A câmera ajusta origem e zoom sem escalar os corpos físicos; rua, praça e clínica
+usam o enquadramento original. Previews da casa e da decoração usam o mesmo
+recorte. O limite horizontal do jogador foi ajustado para preservar a leitura
+do nome e dos avisos junto ao HUD. Os testes de resolução verificam a ampliação,
+a visibilidade da porta e dos rótulos e a restauração do enquadramento externo.
+
+### Clínica veterinária com tiles hospitalares
+
+O cenário provisório da fase 4 foi substituído por
+`features/phase_four/clinic_scenery.tscn`. A folha `tilesethospital-4.png` foi
+copiada intacta para `assets/hospital/hospital_tiles.png`; a imagem de exemplo
+`Sprite-0007.png` orientou a composição e a licença do ZIP foi preservada no
+projeto. Os recortes e termos recebidos estão registrados no README local.
+
+Piso verde e paredes são camadas de tiles de 16 × 16 com escala 3×. O piso
+inicial de quadrados claros foi substituído pelo verde do exemplo, célula `(13, 20)`.
+A maca
+usada como mesa de exame ocupa o centro, com Tob sobre ela. O canto superior
+direito tem piso de madeira, mesa, computador e cadeira para o escritório.
+Armários de medicamentos, balança, carrinho, suporte de soro, banco, janelas e
+plantas completam a sala. Os móveis têm corpos estáticos em escala 1×, com
+colisões independentes da ampliação do sprite. Os dados estão persistidos nas
+cenas e no TileSet, sem geração durante a gameplay.
+
+As posições do veterinário, mãe, entrada e saída foram preservadas. Só a
+instância de Tob na clínica foi alinhada à maca. As regras de consulta, a
+participação do adulto e a recompensa da fase não mudaram. O cenário não
+introduz novos procedimentos ou escolhas de medicação.
+
+`tests/clinic_smoke.gd` valida recortes, piso opaco, posição central da maca,
+escritório superior direito e colisões. Uma grade de caminhos com a forma real
+dos pés verifica acesso ao veterinário, à mãe, a Tob e à saída. A desativação
+do ambiente deve remover a física dos móveis. Os testes da fase 4, campanha e
+resolução complementam essa validação. A prévia estática da composição não
+substitui a conferência do jogo em execução no editor.
+
+### Praça da segunda fase
+
+O cenário da praça foi separado em `features/phase_two/plaza_scenery.tscn`,
+instanciado sob `Scenery` no ambiente existente. `Route`, `Spawn`, Tob e a saída
+mantêm suas posições e as regras da brincadeira. O chão usa grama, folhas,
+flores e areia de Assorted Pixel Art, com tiles nativos de 16 × 16 e escala 3×.
+O TileSet possui um terreno de areia com correspondência de lados, usando as
+nove peças de transição grama/areia da folha. A trilha foi composta na autoria
+para acompanhar os três pontos; as células ficam salvas na cena, sem geração
+durante a execução. Grama e areia não criam colisões.
+
+A fonte do pack Cozy Town é uma cena reutilizável em `features/props/fountain.tscn`,
+posicionada no meio da praça, entre os trechos do percurso. Árvores, pinheiro,
+pedras e flores de Pixel 16 Woods formam as bordas. A fonte tem colisão na bacia
+e as árvores nos troncos; pedras e flores são decorativas. Os PNGs foram copiados
+intactos, com recortes AtlasTexture e filtro nearest. A região central permanece
+livre de vegetação para a brincadeira, com a fonte como elemento central.
+
+O teste `tests/plaza_smoke.gd` verifica areia sob os três marcadores, colisões,
+spawn do jogador/Tob e passagem em todo o percurso usando a forma dos pés do
+jogador. Também confere recortes, a ausência de decoração sobre a área central
+e a remoção das colisões quando o ambiente é desativado. Os testes existentes
+da fase 2, campanha e resolução complementam essa validação. Uma prévia estática
+da composição auxilia a inspeção dos recortes; ela não substitui executar o jogo
+em uma janela gráfica.
+
+### Chão compartilhado da rua com tiles
+
+As folhas `A5_Street_Rasak.png` e `A2_Modern_City_Rasak.png` foram copiadas do
+pack local `Rasaks_Modern_Tileset/Tilesets/City` para `assets/rasak/city`, sem
+alterar os originais. Um TileSet de 48 × 48 contém os dois atlas; a subcena
+`features/environments/street_ground.tscn` armazena as células em três
+`TileMapLayer`: grama, asfalto e faixas horizontais. O filtro é nearest.
+
+Os polígonos de chão foram substituídos por essa subcena em `Scenery/Ground`
+da rua base. As cinco fases herdam a alteração, e a modulação da tempestade
+continua aplicada pelo nó `Scenery`. Os tiles não têm colisão; os corpos da
+fachada e do telhado e as coordenadas de portas, atores e interações permanecem.
+O asfalto começa em `y = 445`, como antes. A composição é persistida e pode ser
+pintada no editor, sem script de geração em tempo de execução.
+
+A validação local conferiu os atlas, a cobertura opaca dos tiles escolhidos,
+o carregamento nas cinco ruas e as posições das interações. Também foram
+executados os testes existentes de fase 1, campanha e resolução. A tentativa de
+abrir a gameplay para inspeção visual falhou por indisponibilidade de X11/Wayland;
+esses testes não substituem a conferência visual da composição no editor.
+Origem e termos ainda não fornecidos estão registrados no README do pack.
+
+Posteriormente, a pedido do usuário, a grama Rasak foi substituída pela folha
+`Tileset Grass Spring.png` do pack Farm RPG. Ela usa um TileSet separado
+(`tilesets/grass.tres`) de 16 × 16, com escala 3× na camada `Grass` e filtro
+nearest. O tile interno `(9, 2)` preenche o chão sem transparências; os dados
+das células do asfalto e da sinalização foram preservados. As cinco ruas
+herdam a substituição. O original foi copiado sem alteração para
+`assets/farm_rpg/grass_spring.png`, com origem registrada no README local.
+
+Depois, a folha `TopDownModernExterior_16x16.png` fornecida pelo usuário foi
+integrada em uma camada `GrassDetails` independente, com 13 tufos, flores e
+manchas de terra. O atlas usa recortes nativos de 16 × 16 e escala 3×. Como a
+folha possui fundo verde opaco, um shader restrito à camada torna transparente
+somente a cor RGB `(78, 119, 28)`, sem editar o original nem afetar a grama-base.
+A composição continua persistida e herdada pelas cinco fases, sem colisões
+adicionais ou alterações nos tiles do asfalto. Os recortes e a origem estão
+registrados em `assets/assorted_pixel_art/README.md`.
+
+O poste provisório foi substituído pelo poste curvo do pack `CP_V1.1.0_nyknck`,
+identificado na captura fornecida pelo usuário. `features/props/street_lamp.tscn`
+compõe o visual em `AnimatedSprite2D`, sem regras da fase ou colisão nova. A rua
+base usa `idle`; somente a rua herdada da fase 3 configura `storm`. A animação
+usa os três recortes correspondentes da `SL001.png`, alternando apagado, fraco e
+aceso com tempos editáveis. Os frames têm canvas comum de 48 × 32 por margens
+do AtlasTexture, mantendo a base alinhada em `(708, 441)` com escala 8× e filtro
+nearest. As folhas originais foram copiadas intactas e a origem está documentada
+em `assets/nyknck/README.md`. O ambiente inativo pausa a animação por herança
+de `process_mode`, sem script adicional para o poste.
+
+A casa provisória foi substituída pela arte do canto esquerdo de
+`town free/free version.png`, identificada pelo README do pack como Cozy Town.
+`features/props/house_exterior.tscn` possui o Sprite2D, um AtlasTexture de
+96 × 96 e colisões independentes de fachada/telhado. A escala 4× fica somente
+no sprite; os vértices de colisão são definidos em unidades de mundo para
+manter os corpos estáticos em escala 1×. O exterior é menor que a versão
+provisória, liberando espaço lateral, e a interação da porta foi preservada.
+Os testes de colisão foram ajustados à nova silhueta, incluindo a passagem
+livre ao lado da casa. O interior e as regras das fases permanecem independentes
+da troca de arte. A origem está registrada em `assets/cozy_town/README.md`.
 
 A skill `godot-master` foi utilizada como referência para arquitetura,
 composição de cenas, UI, física e práticas de desenvolvimento. Seu uso não
@@ -458,6 +662,9 @@ godot --headless --path . --script tests/phase_four_smoke.gd
 godot --headless --path . --script tests/phase_five_smoke.gd
 godot --headless --path . --script tests/campaign_smoke.gd
 godot --headless --path . --script tests/resolution_smoke.gd
+godot --headless --path . --script tests/house_interior_smoke.gd
+godot --headless --path . --script tests/plaza_smoke.gd
+godot --headless --path . --script tests/clinic_smoke.gd
 ```
 
 Quando a sessão não permitir escrita nos diretórios pessoais do Godot, prefixar
