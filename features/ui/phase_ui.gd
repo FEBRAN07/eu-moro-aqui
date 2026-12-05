@@ -3,6 +3,9 @@ class_name EMAPhaseUI
  
 signal advance_requested
 signal choice_selected(id: StringName)
+signal interaction_requested
+signal pause_requested
+@export var force_touch_controls := false
 enum Feedback { NEUTRAL, SUCCESS, ERROR }
 @onready var hearts: Label = %Hearts
 @onready var modal: PanelContainer = %Modal
@@ -15,13 +18,38 @@ enum Feedback { NEUTRAL, SUCCESS, ERROR }
 @onready var objective: Label = %Objective
 @onready var incorrect_sound: AudioStreamPlayer = $IncorrectSound
 @onready var correct_sound: AudioStreamPlayer = $CorrectSound
+@onready var interact_button: Button = %TouchInteract
+@onready var commands: Label = $Root/Sidebar/Info/Controls/Content/Commands
+@onready var pause_button: Button = %PauseButton
+@onready var pause_menu: Node = $PauseMenu
 @onready var _default_heading_color: Color = heading.get_theme_color("font_color")
 var _choice_ids: Array[StringName] = []
+var _touch_mode := false
+var _interaction_hint := ""
  
 func _ready() -> void:
+	pause_button.pressed.connect(pause_menu.open_menu)
+	pause_menu.opening.connect(func() -> void: pause_requested.emit())
+	interact_button.pressed.connect(func() -> void: interaction_requested.emit())
+	if force_touch_controls or OS.has_feature("mobile") or DisplayServer.is_touchscreen_available():
+		enable_touch_controls()
 	next_button.pressed.connect(func() -> void: advance_requested.emit())
 	for index in choice_buttons.size():
 		choice_buttons[index].pressed.connect(_select_choice.bind(index))
+
+func enable_touch_controls() -> void:
+	_touch_mode = true
+	commands.text = "Toque no chão para andar.\nUse Interagir perto de pessoas e objetos."
+	next_button.custom_minimum_size.y = 52.0
+	_update_interact_button()
+
+func update_interaction_hint(text: String) -> void:
+	_interaction_hint = text
+	_update_interact_button()
+
+func _update_interact_button() -> void:
+	interact_button.visible = _touch_mode
+	interact_button.disabled = modal.visible or _interaction_hint.is_empty()
  
 func configure_phase(title: String, goal: String, _instructions: String) -> void:
 	phase_title.text = title
@@ -56,6 +84,7 @@ func show_message(title: String, message: String, button_text := "Continuar", fe
 	body.text = message
 	next_button.text = button_text
 	modal.show()
+	_update_interact_button()
  
 func show_choices(title: String, message: String, options: Array[Dictionary]) -> void:
 	assert(not options.is_empty() and options.size() <= choice_buttons.size())
@@ -94,6 +123,7 @@ func hide_message() -> void:
 	choices.hide()
 	_choice_ids.clear()
 	modal.theme_type_variation = &""
+	_update_interact_button()
  
 func _visible_choice_count() -> int:
 	var count := 0
@@ -117,6 +147,8 @@ func _move_choice_focus(delta: int) -> void:
 	choice_buttons[next_index].grab_focus()
  
 func _input(event: InputEvent) -> void:
+	if event is InputEventScreenTouch and event.pressed and not _touch_mode:
+		enable_touch_controls()
 	if not modal.visible or event.is_echo():
 		return
 	if choices.visible:

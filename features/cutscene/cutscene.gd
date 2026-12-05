@@ -21,6 +21,8 @@ var _index := 0
 
 func _ready() -> void:
 	next_button.pressed.connect(advance)
+	if OS.has_feature("mobile") or DisplayServer.is_touchscreen_available():
+		_enable_touch_hint()
 	if preview_data:
 		play(preview_data)
 	else:
@@ -91,11 +93,17 @@ func _set_overlays(textures: Array[Texture2D]) -> void:
 		layer.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 
 func _input(event: InputEvent) -> void:
+	if event is InputEventScreenTouch and event.pressed:
+		_enable_touch_hint()
 	# Consume keyboard advance before gameplay receives it. Mouse clicks are
 	# handled by GUI first, so pressing the button cannot also advance twice.
 	if playing and not event is InputEventMouseButton and not event.is_echo() and (event.is_action_pressed(&"advance") or event.is_action_pressed(&"interact")):
 		advance()
 		get_viewport().set_input_as_handled()
+
+func _enable_touch_hint() -> void:
+	$Screen/Layout/Stack/DialoguePanel/Content/Footer/Hint.text = "Toque para continuar"
+	next_button.custom_minimum_size.y = 48.0
 
 func _unhandled_input(event: InputEvent) -> void:
 	if playing and not event.is_echo() and event.is_action_pressed(&"advance"):

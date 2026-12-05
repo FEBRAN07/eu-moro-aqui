@@ -99,8 +99,16 @@ func _run() -> void:
 		campaign.current_phase._restart()
 		_check(campaign.current_phase.player.anim.sprite_frames == chosen, "Phase restart must preserve the selection.")
 		campaign.current_phase.next_phase_requested.emit()
-		await campaign.transition.finished
-	_check(campaign.phase_index == 0 and campaign.current_phase.player.anim.sprite_frames == chosen, "Full campaign restart must retain the chosen appearance.")
+		if index == 4:
+			await scene_changed
+		else:
+			await campaign.transition.finished
+	await _settle()
+	_check(current_scene.name == &"MenuPrincipal" and selection.get_frames() == chosen, "Campaign completion must return to the title with the chosen appearance.")
+	current_scene.get_node("%Start").pressed.emit()
+	await _settle()
+	campaign = current_scene
+	_check(campaign.phase_index == 0 and campaign.total_affection == 0 and campaign.current_phase.player.anim.sprite_frames == chosen, "Starting again from the title must reset progress while retaining appearance.")
 	root.get_node("GameAudio").stop_all()
 	await create_timer(0.15).timeout
 	if not _failed:

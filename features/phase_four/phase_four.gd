@@ -42,6 +42,9 @@ func _ready() -> void:
 	assert(content != null and content.intro_cutscene != null and content.intro_cutscene.is_valid())
 	_street_mother_default_title = street_mother.title
 	player.interaction_requested.connect(_interact)
+	ui.interaction_requested.connect(player.request_interaction)
+	ui.pause_requested.connect(player.cancel_navigation)
+	player.interaction_hint_changed.connect(ui.update_interaction_hint)
 	ui.advance_requested.connect(_advance)
 	ui.choice_selected.connect(_choose)
 	cutscene.finished.connect(_finish_intro)

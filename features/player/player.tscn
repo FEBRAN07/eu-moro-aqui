@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://ds4kjqjdxd4fb" path="res://features/player/player_input.gd" id="2"]
 
 [ext_resource type="SpriteFrames" path="res://features/player/appearances/brancoLoiro.tres" id="3"]
+[ext_resource type="Script" path="res://features/player/touch_navigation.gd" id="4"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8knwe"]
 size = Vector2(45, 9)
@@ -26,6 +27,10 @@ animation = &"idle"
 [node name="Feet" type="CollisionShape2D" parent="." unique_id=1168775214]
 position = Vector2(-5, 23.5)
 shape = SubResource("RectangleShape2D_8knwe")
+
+[node name="TouchNavigation" type="Node2D" parent="."]
+unique_name_in_owner = true
+script = ExtResource("4")
 
 [node name="Prompt" type="Label" parent="." unique_id=1811921421]
 unique_name_in_owner = true

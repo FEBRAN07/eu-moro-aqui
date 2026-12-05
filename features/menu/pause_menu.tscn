@@ -1,0 +1,90 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://features/menu/pause_menu.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/team/menu/start.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/team/menu/credito.png" id="3"]
+[ext_resource type="Texture2D" path="res://assets/team/menu/sair.png" id="4"]
+[ext_resource type="Script" path="res://features/menu/menu_art_button.gd" id="5"]
+[ext_resource type="PackedScene" path="res://features/menu/creditos.tscn" id="6"]
+
+[node name="PauseMenu" type="CanvasLayer"]
+process_mode = 3
+layer = 40
+visible = false
+script = ExtResource("1")
+
+[node name="Screen" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture_filter = 1
+
+[node name="Dim" type="ColorRect" parent="Screen"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.5)
+
+[node name="Center" type="CenterContainer" parent="Screen"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Actions" type="VBoxContainer" parent="Screen/Center"]
+layout_mode = 2
+custom_minimum_size = Vector2(430, 0)
+mouse_filter = 2
+theme_override_constants/separation = 16
+
+[node name="Title" type="Label" parent="Screen/Center/Actions"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.91, 0.71, 1)
+theme_override_font_sizes/font_size = 36
+text = "PAUSA"
+horizontal_alignment = 1
+
+[node name="Resume" type="TextureButton" parent="Screen/Center/Actions"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(262, 78)
+layout_mode = 2
+size_flags_horizontal = 4
+focus_mode = 2
+tooltip_text = "Retomar jogo"
+texture_normal = ExtResource("2")
+script = ExtResource("5")
+
+[node name="CreditsButton" type="TextureButton" parent="Screen/Center/Actions"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(262, 78)
+layout_mode = 2
+size_flags_horizontal = 4
+focus_mode = 2
+tooltip_text = "Créditos"
+texture_normal = ExtResource("3")
+script = ExtResource("5")
+
+[node name="ExitToTitle" type="TextureButton" parent="Screen/Center/Actions"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(262, 78)
+layout_mode = 2
+size_flags_horizontal = 4
+focus_mode = 2
+tooltip_text = "Voltar à tela de título"
+texture_normal = ExtResource("4")
+script = ExtResource("5")
+
+[node name="PauseCredits" parent="Screen" instance=ExtResource("6")]
+unique_name_in_owner = true
+visible = false
+embedded_mode = true

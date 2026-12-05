@@ -54,14 +54,38 @@ Os créditos apresentam a equipe em duas colunas (Responsável e Função);
 cutscene da fase 2; ao concluir a brincadeira, avance para a fase 3. O afeto é
 preservado durante a sessão. As fases seguintes levam ao encerramento na fase 5, com até dez corações
 acumulados. Na conclusão da fase 5,
-**Reiniciar jogo** retorna à primeira introdução e zera o afeto acumulado.
+**Voltar ao título** retorna ao menu principal após o resultado final.
+Ao escolher **Start** novamente, uma nova campanha começa com o afeto zerado
+e a aparência selecionada preservada.
 
 - `WASD` ou setas: mover a criança.
 - `E` ou clique: interagir / avançar diálogos.
 - `R`: reiniciar a fase depois de concluí-la.
 
+Em celulares e tablets, jogue com a tela na horizontal:
+
+- Toque no chão para caminhar até o ponto indicado pelo círculo dourado.
+  Arrastar o dedo permite mudar o destino. O personagem respeita as colisões e
+  procura um caminho ao redor dos obstáculos quando existe passagem.
+- Perto de Tob, pessoas, objetos ou portas, toque em **Interagir** no painel
+  lateral. O botão fica disponível quando há uma ação ao alcance.
+- Toque em **Continuar** e nas opções para avançar os diálogos e fazer escolhas.
+  A movimentação para durante diálogos e transições; toques nesses painéis não
+  criam destinos atrás deles.
+
+Os controles de toque aparecem automaticamente no Android ou ao receber o
+primeiro toque; o teclado e o mouse continuam funcionando no computador.
+Para testar o HUD móvel no editor, marque `Force Touch Controls` no nó `PhaseUI`.
+Detalhes e verificações em [controle do jogador](features/player/README.md).
+
+Durante as fases, **Menu** no painel lateral (ou **Esc** no computador) abre
+o menu de pausa sobre a gameplay congelada e escurecida em 50%. **Start** retoma
+a mesma partida, **Créditos** exibe a equipe sem sair da fase e **Sair** retorna
+à tela de título. Nos créditos da pausa, **Voltar** retorna ao menu de pausa.
+Esc também volta dos créditos e fecha a pausa, preservando o progresso.
+
 Na campanha, o botão de conclusão e `R` seguem a ação exibida (próxima fase ou
-reiniciar jogo). Executando uma fase isoladamente com F6, ambos reiniciam essa fase.
+voltar ao título). Executando uma fase isoladamente com F6, ambos reiniciam essa fase.
 
 ### Fase 2 — Brinque com Tob
 
@@ -157,7 +181,7 @@ A clínica usa a arte da equipe em `assets/gab/veterinarioGameplay.png` e
   Só carregar Tob ou entrar em casa não concede recompensa.
 - Cada solução positiva tem uma cutscene de encerramento e um resumo do afeto
   da fase e da campanha. O final de adoção mostra Tob com uma família; a caminha
-  mantém explícita a necessidade de companhia. O resumo oferece **Reiniciar jogo**.
+  mantém explícita a necessidade de companhia. O resumo oferece **Voltar ao título**.
 
 As falas adicionais do epílogo são adaptações narrativas para apresentar os
 resultados do GDD; a introdução permanece silenciosa. A caminha da gameplay tem

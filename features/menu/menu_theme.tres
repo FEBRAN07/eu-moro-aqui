@@ -1,44 +1,44 @@
-[gd_resource type="Theme" load_steps=6 format=3]
-
-[sub_resource type="StyleBoxFlat" id="Panel"]
-bg_color = Color(0.035, 0.09, 0.13, 0.9)
-content_margin_left = 24.0
-content_margin_right = 24.0
-content_margin_top = 20.0
-content_margin_bottom = 20.0
-border_width_left = 2
-border_width_right = 2
-border_width_top = 2
-border_width_bottom = 2
-border_color = Color(0.71, 0.44, 0.29, 1)
-
-[sub_resource type="StyleBoxFlat" id="Normal"]
-bg_color = Color(0.55, 0.29, 0.19, 1)
-content_margin_left = 16.0
-content_margin_right = 16.0
-content_margin_top = 8.0
-content_margin_bottom = 8.0
-
-[sub_resource type="StyleBoxFlat" id="Hover"]
-bg_color = Color(0.7, 0.4, 0.26, 1)
-
-[sub_resource type="StyleBoxFlat" id="Pressed"]
-bg_color = Color(0.4, 0.21, 0.15, 1)
+[gd_resource type="Theme" format=3 uid="uid://cwa5lrf4agyr5"]
 
 [sub_resource type="StyleBoxFlat" id="Focus"]
 bg_color = Color(0, 0, 0, 0)
 border_width_left = 2
-border_width_right = 2
 border_width_top = 2
+border_width_right = 2
 border_width_bottom = 2
 border_color = Color(1, 0.91, 0.66, 1)
 
+[sub_resource type="StyleBoxFlat" id="Hover"]
+bg_color = Color(0.7, 0.4, 0.26, 1)
+
+[sub_resource type="StyleBoxFlat" id="Normal"]
+content_margin_left = 16.0
+content_margin_top = 8.0
+content_margin_right = 16.0
+content_margin_bottom = 8.0
+bg_color = Color(0.55, 0.29, 0.19, 1)
+
+[sub_resource type="StyleBoxFlat" id="Pressed"]
+bg_color = Color(0.4, 0.21, 0.15, 1)
+
+[sub_resource type="StyleBoxFlat" id="Panel"]
+content_margin_left = 24.0
+content_margin_top = 20.0
+content_margin_right = 24.0
+content_margin_bottom = 20.0
+bg_color = Color(0.035, 0.09, 0.13, 0.9)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.71, 0.44, 0.29, 1)
+
 [resource]
 default_font_size = 18
+Button/colors/font_color = Color(1, 0.94, 0.8, 1)
+Button/styles/focus = SubResource("Focus")
+Button/styles/hover = SubResource("Hover")
+Button/styles/normal = SubResource("Normal")
+Button/styles/pressed = SubResource("Pressed")
 Label/colors/font_color = Color(1, 0.97, 0.9, 1)
 PanelContainer/styles/panel = SubResource("Panel")
-Button/colors/font_color = Color(1, 0.94, 0.8, 1)
-Button/styles/normal = SubResource("Normal")
-Button/styles/hover = SubResource("Hover")
-Button/styles/pressed = SubResource("Pressed")
-Button/styles/focus = SubResource("Focus")

@@ -30,6 +30,7 @@ func _run() -> void:
 	var stages: Array[PackedScene] = [load("res://features/phase_three/phase_three.tscn"), load("res://features/phase_four/phase_four.tscn"), load("res://features/phase_five/phase_five.tscn")]
 	game.phases = stages
 	root.add_child(game)
+	current_scene = game
 	var third: Node = game.current_phase
 	_check(not game.doghouse_built and not _doghouse(third).visible, "New campaign must start without a constructed doghouse.")
 	await _intro(third)
@@ -89,7 +90,11 @@ func _run() -> void:
 	for line in fifth.content.adoption_ending.lines: fifth.cutscene.advance()
 	await fifth.transition.finished
 	fifth.ui.advance_requested.emit()
-	await game.transition.finished
+	await scene_changed
+	_check(current_scene.name == &"MenuPrincipal", "Campaign ending must return to the title.")
+	current_scene.get_node("%Start").pressed.emit()
+	await scene_changed
+	game = current_scene
 	_check(game.phase_index == 0 and not game.doghouse_built and not _doghouse(game.current_phase).visible, "Full campaign restart must clear the constructed doghouse.")
 	_check(game.current_phase.cutscene.background_replacements.is_empty(), "Restart must discard conditional artwork along with world state.")
 	game.queue_free()

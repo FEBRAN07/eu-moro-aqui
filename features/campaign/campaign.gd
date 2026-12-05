@@ -20,7 +20,7 @@ func _ready() -> void:
 func _load_phase() -> void:
 	current_phase = phases[phase_index].instantiate()
 	current_phase.continue_on_complete = true
-	current_phase.completion_button_text = "Próxima fase" if phase_index < phases.size() - 1 else "Reiniciar jogo"
+	current_phase.completion_button_text = "Próxima fase" if phase_index < phases.size() - 1 else "Voltar ao título"
 	if phase_index > 0:
 		current_phase.starting_affection = total_affection
 	current_phase.next_phase_requested.connect(_request_next)
@@ -51,14 +51,16 @@ func _request_next() -> void:
 	if _changing:
 		return
 	_changing = true
-	_pending_index = (phase_index + 1) % phases.size()
-	if _pending_index == 0:
-		total_affection = 0
-		doghouse_built = false
+	_pending_index = phase_index + 1
 	current_phase.process_mode = Node.PROCESS_MODE_DISABLED
 	transition.play()
  
 func _swap_phase() -> void:
+	if _pending_index >= phases.size():
+		var error := get_tree().change_scene_to_file("res://features/menu/MenuPrincipal.tscn")
+		if error != OK:
+			push_error("Não foi possível voltar à tela de título.")
+		return
 	remove_child(current_phase)
 	current_phase.queue_free()
 	phase_index = _pending_index

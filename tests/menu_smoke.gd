@@ -55,7 +55,7 @@ func _run() -> void:
 	var credits: Control = current_scene
 	_check(credits.name == &"Creditos", "Enter must open credits.")
 	var team: GridContainer = credits.get_node("%Team")
-	var expected := ["Responsável", "Função", "Felipe Brandes", "Programador", "Gabriel Martins", "Ilustrador", "Giovanna Rafaela L. T. Pereira", "Game Designer", "Gisele Brandelero Camargo", "Roteirista/Professora Coordenadora", "Manuella das Neves Bottega", "Artista de Assets 2D", "Vanderson Soares de Lima Junior", "Programador"]
+	var expected := ["Responsável", "Função", "Felipe Brandes", "Programador", "Gabriel Martins", "Ilustrador/Programador", "Giovanna Rafaela L. T. Pereira", "Game Designer", "Gisele Brandelero Camargo", "Roteirista/Professora Coordenadora", "Manuella das Neves Bottega", "Artista de Assets 2D", "Vanderson Soares de Lima Junior", "Programador"]
 	_check(team.columns == 2 and team.get_child_count() == expected.size(), "Credits must have two columns and all six contributors.")
 	for index in expected.size():
 		var label: Label = team.get_child(index)

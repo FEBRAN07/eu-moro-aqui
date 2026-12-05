@@ -5,6 +5,8 @@
 [ext_resource type="AudioStream" uid="uid://hf50s8i2ycgv" path="res://assets/audio/incorrect_choice.mp3" id="3"]
 [ext_resource type="AudioStream" path="res://assets/audio/correct_choice.mp3" id="4"]
 
+[ext_resource type="PackedScene" path="res://features/menu/pause_menu.tscn" id="5"]
+
 [node name="PhaseUI" type="CanvasLayer" unique_id=954678172]
 layer = 10
 script = ExtResource("1")
@@ -34,7 +36,7 @@ anchor_left = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = -224.0
-mouse_filter = 2
+mouse_filter = 0
 theme_type_variation = &"SidebarPanel"
 
 [node name="Info" type="VBoxContainer" parent="Root/Sidebar" unique_id=1965929485]
@@ -42,12 +44,27 @@ layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 8
 
-[node name="PhaseTitle" type="Label" parent="Root/Sidebar/Info" unique_id=1426165590]
+[node name="PhaseHeader" type="HBoxContainer" parent="Root/Sidebar/Info"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="PhaseTitle" type="Label" parent="Root/Sidebar/Info/PhaseHeader" unique_id=1426165590]
 unique_name_in_owner = true
 layout_mode = 2
+size_flags_horizontal = 3
 theme_override_colors/font_color = Color(0.75, 0.83, 0.87, 1)
 theme_override_font_sizes/font_size = 16
 text = "FASE 1"
+
+[node name="PauseButton" type="Button" parent="Root/Sidebar/Info/PhaseHeader"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(80, 48)
+layout_mode = 2
+focus_mode = 0
+theme_type_variation = &"PauseMenuButton"
+text = "Menu"
+tooltip_text = "Abrir menu de pausa"
 
 [node name="ObjectivePanel" type="PanelContainer" parent="Root/Sidebar/Info" unique_id=620905967]
 layout_mode = 2
@@ -115,6 +132,17 @@ text = "WASD / setas: mover
 E / clique: interagir"
 autowrap_mode = 3
 
+[node name="TouchInteract" type="Button" parent="Root/Sidebar/Info/Controls/Content"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+focus_mode = 0
+theme_type_variation = &"TouchInteractButton"
+theme_override_font_sizes/font_size = 22
+text = "INTERAGIR"
+disabled = true
+
 [node name="Modal" type="PanelContainer" parent="Root" unique_id=13174197]
 unique_name_in_owner = true
 layout_mode = 1
@@ -128,7 +156,7 @@ offset_right = -248.0
 offset_bottom = -16.0
 grow_horizontal = 2
 grow_vertical = 0
-mouse_filter = 2
+mouse_filter = 0
 
 [node name="Content" type="VBoxContainer" parent="Root/Modal" unique_id=318884175]
 layout_mode = 2
@@ -182,3 +210,5 @@ custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 16
+
+[node name="PauseMenu" parent="." instance=ExtResource("5")]

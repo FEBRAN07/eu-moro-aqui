@@ -13,3 +13,8 @@ Os nomes e funções ficam no GridContainer `Team` de `features/menu/creditos.ts
 O seletor integrado à direita da tela inicial é uma instância de
 `features/menu/appearance_selector.tscn`, com moldura, prévia parada e setas.
 A escolha é mantida pelo Autoload `CharacterSelection`, sem abrir outra tela.
+
+`start.png`, `credito.png` e `sair.png` também aparecem no menu de pausa:
+nessa tela, Start retoma a partida, Créditos abre a ficha sobre a gameplay e
+Sair retorna ao título. O fundo da pausa é a cena atual com sobreposição preta
+a 50%; os fundos PNG do título e dos créditos não são usados nessa sobreposição.

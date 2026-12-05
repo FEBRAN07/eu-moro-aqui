@@ -21,6 +21,7 @@ func _interact(phase: Node, point: Vector2) -> void:
 func _run() -> void:
 	var game: Node = (load("res://features/campaign/campaign.tscn") as PackedScene).instantiate()
 	root.add_child(game)
+	current_scene = game
 	await process_frame
 	var first: Node = game.current_phase
 	await _intro(first)
@@ -104,12 +105,15 @@ func _run() -> void:
 		fifth.cutscene.advance()
 	await fifth.transition.finished
 	_check(fifth.affection == 2 and game.total_affection == 9, "Adoption must add the final reward once.")
-	_check(fifth.ui.next_button.text == "Reiniciar jogo", "Final result must offer a full campaign restart.")
+	_check(fifth.ui.next_button.text == "Voltar ao título", "Final result must offer a return to the title.")
 	fifth.ui.advance_requested.emit()
 	fifth.ui.advance_requested.emit()
-	await game.transition.finished
-	_check(game.phase_index == 0 and game.total_affection == 0 and game.current_phase.cutscene.playing, "Restart must reset campaign affection and return to the first intro.")
-	game.queue_free()
+	await scene_changed
+	_check(current_scene.name == &"MenuPrincipal", "Finishing the game must return to the title.")
+	current_scene.get_node("%Start").pressed.emit()
+	await scene_changed
+	_check(current_scene.phase_index == 0 and current_scene.total_affection == 0 and current_scene.current_phase.cutscene.playing, "Starting from the title must create a fresh campaign.")
+	current_scene.queue_free()
 	await process_frame
 	if not _failed:
 		print("PASS: progression through five phases, ending, duplicate-input guard, cumulative affection and complete campaign restart.")
