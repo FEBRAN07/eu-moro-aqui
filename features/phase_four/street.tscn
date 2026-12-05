@@ -1,38 +1,44 @@
 [gd_scene format=3 uid="uid://dido2gw47pbjj"]
 
-[ext_resource type="PackedScene" path="res://features/environments/street.tscn" id="1"]
+[ext_resource type="PackedScene" uid="uid://c8cagphy2n1xi" path="res://features/environments/street.tscn" id="1"]
 [ext_resource type="PackedScene" uid="uid://b7ep4gt5ln7fi" path="res://features/interaction/interactable.tscn" id="2"]
-[ext_resource type="PackedScene" path="res://features/npc/adult.tscn" id="3"]
-[ext_resource type="Texture2D" path="res://assets/pets/water_bowl.tres" id="4"]
-[ext_resource type="SpriteFrames" path="res://features/phase_five/tob_resting.tres" id="5"]
+[ext_resource type="PackedScene" uid="uid://bjuevd4avu1ly" path="res://features/npc/adult.tscn" id="3"]
 
 [node name="Street" unique_id=2096289397 instance=ExtResource("1")]
 display_name = "Rua — após a chuva"
 
-[node name="WaterBowl" type="Sprite2D" parent="Scenery" index="4" unique_id=1751401524]
-unique_name_in_owner = true
-visible = false
-texture_filter = 1
-position = Vector2(650, 460)
-scale = Vector2(2, 2)
-texture = ExtResource("4")
+[node name="Doghouse" parent="Scenery" parent_id_path=PackedInt32Array(96983609) index="0" unique_id=2146676594]
+visible = true
+position = Vector2(639, 361)
 
-[node name="Tob" parent="Interactions" index="1"]
+[node name="Tob" parent="Interactions" parent_id_path=PackedInt32Array(1176572556) index="1" unique_id=264751461]
 unique_name_in_owner = true
 modulate = Color(0.8, 0.82, 0.85, 1)
 title = "Cuidar de Tob"
 
-[node name="Visual" parent="Interactions/Tob"]
-sprite_frames = ExtResource("5")
-animation = &"rest"
-autoplay = "rest"
-
-[node name="ClinicGate" parent="Interactions" index="2" unique_id=271445619 instance=ExtResource("2")]
+[node name="ClinicGate" parent="Interactions" parent_id_path=PackedInt32Array(1176572556) index="2" unique_id=271445619 instance=ExtResource("2")]
 position = Vector2(560, 570)
 action_id = &"clinic"
 title = "Ir à clínica com adulto"
 
-[node name="Mother" parent="Interactions" index="3" unique_id=778510433 instance=ExtResource("3")]
+[node name="Mother" parent="Interactions" parent_id_path=PackedInt32Array(1176572556) index="3" unique_id=778510433 instance=ExtResource("3")]
 unique_name_in_owner = true
+position = Vector2(729, 426)
+
+[node name="StaticBody2D" parent="." index="5" unique_id=614789011]
 visible = false
-position = Vector2(620, 440)
+
+[node name="CollisionShape2D" parent="StaticBody2D" index="0" unique_id=534461127]
+visible = false
+
+[node name="CollisionShape2D2" parent="StaticBody2D" index="1" unique_id=1983153809]
+visible = false
+
+[node name="CollisionShape2D3" parent="StaticBody2D" index="2" unique_id=611490528]
+visible = false
+
+[node name="CollisionShape2D4" parent="StaticBody2D" index="3" unique_id=2067802413]
+visible = false
+
+[node name="CollisionShape2D5" parent="StaticBody2D" index="4" unique_id=584277790]
+visible = false

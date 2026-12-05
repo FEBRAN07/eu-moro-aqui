@@ -1,45 +1,77 @@
-[gd_scene load_steps=9 format=3]
-[ext_resource type="Script" path="res://features/environments/environment.gd" id="1"]
-[ext_resource type="PackedScene" path="res://features/interaction/interactable.tscn" id="2"]
-[ext_resource type="PackedScene" path="res://features/tob/tob.tscn" id="3"]
-[ext_resource type="PackedScene" path="res://features/environments/standalone_world_camera.tscn" id="4"]
-[ext_resource type="PackedScene" path="res://features/environments/street_ground.tscn" id="5"]
-[ext_resource type="PackedScene" path="res://features/props/street_lamp.tscn" id="6"]
-[ext_resource type="PackedScene" path="res://features/props/house_exterior.tscn" id="7"]
-[ext_resource type="PackedScene" path="res://features/shelter/doghouse.tscn" id="8"]
-[node name="Street" type="Node2D"]
+[gd_scene format=3 uid="uid://c8cagphy2n1xi"]
+
+[ext_resource type="Script" uid="uid://b4c3n2x4xyng2" path="res://features/environments/environment.gd" id="1"]
+[ext_resource type="PackedScene" uid="uid://b7ep4gt5ln7fi" path="res://features/interaction/interactable.tscn" id="2"]
+[ext_resource type="PackedScene" uid="uid://5f3txvqgr3dw" path="res://features/tob/tob.tscn" id="3"]
+[ext_resource type="PackedScene" uid="uid://dxx6j7fyn182r" path="res://features/environments/standalone_world_camera.tscn" id="4"]
+[ext_resource type="Texture2D" uid="uid://bv4dbv4dyorto" path="res://assets/gab/ruaGameplay.png" id="6_8knwe"]
+[ext_resource type="PackedScene" uid="uid://cm206bv08cawu" path="res://features/shelter/doghouse.tscn" id="8"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fdm2o"]
+size = Vector2(287.5, 176)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3c2fn"]
+size = Vector2(463, 174.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_osicj"]
+size = Vector2(55, 234.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_u840f"]
+size = Vector2(426, 295.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_b37n8"]
+size = Vector2(61, 62)
+
+[node name="Street" type="Node2D" unique_id=1743356085]
 script = ExtResource("1")
-display_name = "Rua"
-[node name="StandaloneCamera" parent="." instance=ExtResource("4")]
-[node name="Spawn" type="Marker2D" parent="."]
+
+[node name="RuaGameplay" type="Sprite2D" parent="." unique_id=994069579]
+position = Vector2(515, 328)
+texture = ExtResource("6_8knwe")
+
+[node name="StandaloneCamera" parent="." unique_id=1714128405 instance=ExtResource("4")]
+
+[node name="Spawn" type="Marker2D" parent="." unique_id=1662356915]
 unique_name_in_owner = true
-position = Vector2(317, 410)
-[node name="Scenery" type="Node2D" parent="."]
+position = Vector2(437, 456)
 
-[node name="Sky" type="Polygon2D" parent="Scenery"]
-polygon = PackedVector2Array(0, 0, 1024, 0, 1024, 648, 0, 648)
-color = Color(0.6588, 0.8510, 0.9412, 1)
+[node name="Scenery" type="Node2D" parent="." unique_id=96983609]
 
-[node name="Ground" parent="Scenery" instance=ExtResource("5")]
-
-[node name="HouseBuilding" parent="Scenery" instance=ExtResource("7")]
-position = Vector2(129, -10)
-
-[node name="Pole" parent="Scenery" instance=ExtResource("6")]
-position = Vector2(708, 441)
-
-[node name="Doghouse" parent="Scenery" instance=ExtResource("8")]
+[node name="Doghouse" parent="Scenery" unique_id=2146676594 instance=ExtResource("8")]
 unique_name_in_owner = true
 visible = false
 position = Vector2(620, 395)
 
-[node name="Interactions" type="Node2D" parent="."]
+[node name="Interactions" type="Node2D" parent="." unique_id=1176572556]
 unique_name_in_owner = true
 
-[node name="Door" parent="Interactions" instance=ExtResource("2")]
-position = Vector2(317, 346)
+[node name="Door" parent="Interactions" unique_id=1461644544 instance=ExtResource("2")]
+position = Vector2(424, 326)
 action_id = &"door"
 title = "Entrar na casa"
 
-[node name="Tob" parent="Interactions" instance=ExtResource("3")]
-position = Vector2(720, 440)
+[node name="Tob" parent="Interactions" unique_id=264751461 instance=ExtResource("3")]
+position = Vector2(624, 400)
+radius = 95.0
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=614789011]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=534461127]
+position = Vector2(145, 297)
+shape = SubResource("RectangleShape2D_fdm2o")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D" unique_id=1983153809]
+position = Vector2(793, 298)
+shape = SubResource("RectangleShape2D_3c2fn")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="StaticBody2D" unique_id=611490528]
+position = Vector2(722.5, 326.75)
+shape = SubResource("RectangleShape2D_osicj")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="StaticBody2D" unique_id=2067802413]
+position = Vector2(429, 216)
+shape = SubResource("RectangleShape2D_u840f")
+
+[node name="CollisionShape2D5" type="CollisionShape2D" parent="StaticBody2D" unique_id=584277790]
+position = Vector2(624, 406)
+shape = SubResource("RectangleShape2D_b37n8")

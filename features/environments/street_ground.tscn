@@ -1,4 +1,4 @@
-[gd_scene format=4 uid="uid://beaf6hj813uv8"]
+[gd_scene format=4 uid="uid://dwuxtotooh13w"]
 
 [ext_resource type="TileSet" uid="uid://bm7sdgcqcv8bu" path="res://features/environments/tilesets/street.tres" id="1_kfwp6"]
 [ext_resource type="TileSet" uid="uid://dlvlxuni7srnu" path="res://features/environments/tilesets/grass.tres" id="1_u0qkb"]

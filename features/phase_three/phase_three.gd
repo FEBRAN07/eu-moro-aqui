@@ -17,6 +17,8 @@ enum State { INTRO, TRAVEL, EXPLORE, CHOICE, FEEDBACK, COMPLETE }
 @onready var transition: EMATransition = %Transition
 @onready var alert: AudioStreamPlayer = %Alert
 @onready var tob: EMAInteractable = street.get_node("%Tob")
+# Home position comes from the scene, so moving Tob in the editor is respected.
+@onready var tob_home: Vector2 = tob.position
 @onready var indoor_tob: EMAInteractable = house.get_node("%Tob")
 @onready var follow: EMAFollowComponent = street.get_node("%Follow")
 @onready var cloth: Polygon2D = street.get_node("%PlacedCloth")
@@ -31,7 +33,7 @@ var _active_area: EMAEnvironment
 var _pending_area: EMAEnvironment
 var _intro_transition := false
 var _bringing_inside := false
-
+ 
 func _ready() -> void:
 	assert(content != null and content.intro_cutscene != null and content.intro_cutscene.is_valid())
 	player.interaction_requested.connect(_interact)
@@ -43,7 +45,7 @@ func _ready() -> void:
 	follow.target = player
 	ui.configure_phase("FASE 3", "Ajude Tob a se abrigar da tempestade.", "Fale com Tob ou busque materiais na casa.")
 	_restart()
-
+ 
 func _restart() -> void:
 	state = State.INTRO
 	affection = 0
@@ -54,10 +56,11 @@ func _restart() -> void:
 	_bringing_inside = false
 	_intro_transition = false
 	follow.following = false
+	follow.reset_facing()
 	cloth.hide()
 	doghouse.hide()
 	tob.show()
-	tob.position = Vector2(720, 440)
+	tob.position = tob_home
 	indoor_tob.hide()
 	house.set_item_available(&"cloth", true)
 	house.set_item_available(&"kennel", true)
@@ -71,17 +74,17 @@ func _restart() -> void:
 	ui.hide_message()
 	ui.hide()
 	cutscene.play(content.intro_cutscene)
-
+ 
 func _physics_process(_delta: float) -> void:
 	if state == State.EXPLORE:
 		var target := _active_area.target_at(player.global_position)
 		player.set_prompt(target.title if target else "")
-
+ 
 func _finish_intro() -> void:
 	if state == State.INTRO:
 		_intro_transition = true
 		_travel(street)
-
+ 
 func _travel(area: EMAEnvironment) -> void:
 	_bringing_inside = escorting and _active_area == street and area == house
 	_pending_area = area
@@ -90,7 +93,7 @@ func _travel(area: EMAEnvironment) -> void:
 	follow.following = false
 	ui.hide_message()
 	transition.play()
-
+ 
 func _on_covered() -> void:
 	street.set_active(_pending_area == street)
 	house.set_active(_pending_area == house)
@@ -108,7 +111,7 @@ func _on_covered() -> void:
 		player.show()
 		ui.show()
 	_refresh_ui()
-
+ 
 func _resume() -> void:
 	if _bringing_inside:
 		_bringing_inside = false
@@ -120,7 +123,7 @@ func _resume() -> void:
 	player.set_enabled(true)
 	follow.following = escorting and _active_area == street
 	_refresh_ui()
-
+ 
 func _interact() -> void:
 	if state != State.EXPLORE:
 		return
@@ -145,7 +148,7 @@ func _interact() -> void:
 				player.set_enabled(false)
 				ui.show_choices("Tob precisa de abrigo", "Você pode buscar materiais dentro de casa ou levar Tob para um lugar protegido.", [{"id": &"cloth", "text": "Pano ao relento"}, {"id": &"kennel", "text": "Montar casinha"}, {"id": &"indoors", "text": "Levar para casa"}])
 	_refresh_ui()
-
+ 
 func _choose(id: StringName) -> void:
 	if state != State.CHOICE:
 		return
@@ -176,13 +179,13 @@ func _choose(id: StringName) -> void:
 		_:
 			_resume()
 	_refresh_ui()
-
+ 
 func _feedback(title: String, message: String, tone: EMAPhaseUI.Feedback = EMAPhaseUI.Feedback.NEUTRAL) -> void:
 	state = State.FEEDBACK
 	player.set_enabled(false)
 	follow.following = false
 	ui.show_message(title, message, "Continuar", tone)
-
+ 
 func _complete(points: int, message: String) -> void:
 	if state == State.COMPLETE:
 		return
@@ -194,7 +197,7 @@ func _complete(points: int, message: String) -> void:
 	phase_completed.emit(affection)
 	_refresh_ui()
 	ui.show_message("Fase concluída! +%d coração%s" % [points, "s" if points == 2 else ""], message, completion_button_text, EMAPhaseUI.Feedback.SUCCESS)
-
+ 
 func _advance() -> void:
 	if state == State.FEEDBACK:
 		_resume()
@@ -203,7 +206,7 @@ func _advance() -> void:
 			next_phase_requested.emit()
 		else:
 			_restart()
-
+ 
 func _refresh_ui() -> void:
 	if _active_area == null:
 		return
@@ -215,3 +218,4 @@ func _refresh_ui() -> void:
 	elif doghouse.visible:
 		details = "ABRIGO\nCasinha montada junto ao poste."
 	ui.update_overview(_active_area.display_name, starting_affection + affection, details, 6 if starting_affection > 0 else 2)
+ 

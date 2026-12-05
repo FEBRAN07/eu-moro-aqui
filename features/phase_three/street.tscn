@@ -1,25 +1,29 @@
-[gd_scene load_steps=4 format=3]
-[ext_resource type="PackedScene" path="res://features/environments/street.tscn" id="1"]
+[gd_scene format=3 uid="uid://qx2yecsslefc"]
+
+[ext_resource type="PackedScene" uid="uid://c8cagphy2n1xi" path="res://features/environments/street.tscn" id="1"]
 [ext_resource type="PackedScene" path="res://features/phase_three/rain.tscn" id="3"]
-[ext_resource type="Script" path="res://features/tob/follow_component.gd" id="4"]
-[node name="Street" instance=ExtResource("1")]
+[ext_resource type="Script" uid="uid://bk088ocw105cw" path="res://features/tob/follow_component.gd" id="4"]
+
+[node name="Street" unique_id=720645827 instance=ExtResource("1")]
 display_name = "Rua — tempestade"
-[node name="Scenery" parent="."]
+
+[node name="Scenery" parent="." index="3" unique_id=96983609]
 modulate = Color(0.55, 0.64, 0.74, 1)
-[node name="Visual" parent="Scenery/Pole"]
-animation = &"storm"
-autoplay = "storm"
-[node name="PlacedCloth" type="Polygon2D" parent="Scenery"]
+
+[node name="PlacedCloth" type="Polygon2D" parent="Scenery" index="1" unique_id=555900950]
 unique_name_in_owner = true
 visible = false
-position = Vector2(720, 462)
-polygon = PackedVector2Array(-48, -16, 48, -16, 54, 18, -48, 18)
+position = Vector2(611, 427)
 color = Color(0.67, 0.34, 0.46, 1)
-[node name="Rain" parent="Scenery" instance=ExtResource("3")]
-[node name="Tob" parent="Interactions"]
+polygon = PackedVector2Array(-48, -16, 48, -16, 47.83622, 18.044237, -48, 18)
+
+[node name="Rain" parent="Scenery" index="2" unique_id=1954425416 instance=ExtResource("3")]
+
+[node name="Tob" parent="Interactions" parent_id_path=PackedInt32Array(1176572556) index="1" unique_id=264751461]
 unique_name_in_owner = true
 title = "Ajudar Tob a se abrigar"
-[node name="Follow" type="Node" parent="Interactions/Tob" node_paths=PackedStringArray("actor")]
+
+[node name="Follow" type="Node" parent="Interactions/Tob" index="6" unique_id=128618001 node_paths=PackedStringArray("actor")]
 unique_name_in_owner = true
 script = ExtResource("4")
 actor = NodePath("..")

@@ -8,6 +8,7 @@ enum State { INTRO, TRAVEL, EXPLORE, CHOICE, FEEDBACK, PLAYING, THROWING, COMPLE
 @export var starting_affection := 0
 @export var completion_button_text := "Jogar novamente"
 @export var continue_on_complete := false
+@export var route_point_radius := 64.0
 @onready var street: EMAEnvironment = %Street
 @onready var house: EMAEnvironment = %House
 @onready var plaza: EMAEnvironment = %Plaza
@@ -25,11 +26,12 @@ var state := State.INTRO
 var affection := 0
 var route_index := 0
 var _playing_together := false
+var _walk_notified := false
 var _active_area: EMAEnvironment
 var _pending_area: EMAEnvironment
 var _intro_transition := false
 var _throw_tween: Tween
-
+ 
 func _ready() -> void:
 	assert(content != null and content.intro_cutscene.is_valid())
 	player.interaction_requested.connect(_interact)
@@ -41,13 +43,15 @@ func _ready() -> void:
 	follow.target = player
 	ui.configure_phase("FASE 2", "Brinque com Tob.", "Fale com Tob, procure a janela na casa ou vá à praça.")
 	_restart()
-
+ 
 func _restart() -> void:
 	affection = 0
 	route_index = 0
 	_playing_together = false
+	_walk_notified = false
 	state = State.INTRO
 	follow.following = false
+	follow.reset_facing()
 	stick.hide()
 	stick_item.show()
 	for point in route.get_children():
@@ -61,7 +65,7 @@ func _restart() -> void:
 	ui.hide_message()
 	ui.hide()
 	cutscene.play(content.intro_cutscene)
-
+ 
 func _physics_process(_delta: float) -> void:
 	if state != State.EXPLORE and state != State.PLAYING:
 		return
@@ -69,17 +73,20 @@ func _physics_process(_delta: float) -> void:
 	player.set_prompt(target.title if target else "")
 	if state == State.PLAYING and route_index < route.get_child_count():
 		var point := route.get_child(route_index) as Marker2D
-		if player.global_position.distance_to(point.global_position) < 38 and companion.global_position.distance_to(player.global_position) < 100:
+		if player.global_position.distance_to(point.global_position) < route_point_radius and companion.global_position.distance_to(player.global_position) < 100:
 			point.modulate = Color(0.45, 0.8, 0.5)
 			route_index += 1
 			_refresh_ui()
-
+			if route_index >= route.get_child_count() and not _walk_notified:
+				_walk_notified = true
+				_feedback("Tob já passeou!", "Completamos o passeio pela praça! Agora aproxime-se do Tob para fazer carinho.")
+ 
 func _finish_intro() -> void:
 	if state != State.INTRO:
 		return
 	_intro_transition = true
 	_travel(street)
-
+ 
 func _travel(area: EMAEnvironment) -> void:
 	_pending_area = area
 	state = State.TRAVEL
@@ -87,7 +94,7 @@ func _travel(area: EMAEnvironment) -> void:
 	follow.following = false
 	ui.hide_message()
 	transition.play()
-
+ 
 func _on_covered() -> void:
 	for area in [street, house, plaza]:
 		area.set_active(area == _pending_area)
@@ -104,14 +111,14 @@ func _on_covered() -> void:
 		player.show()
 		ui.show()
 	_refresh_ui()
-
+ 
 func _resume() -> void:
 	state = State.PLAYING if _playing_together and _active_area == plaza else State.EXPLORE
 	follow.following = state == State.PLAYING
 	ui.hide_message()
 	player.set_enabled(true)
 	_refresh_ui()
-
+ 
 func _interact() -> void:
 	if state != State.EXPLORE and state != State.PLAYING:
 		return
@@ -128,12 +135,12 @@ func _interact() -> void:
 				if route_index == route.get_child_count():
 					_complete(2, content.together_result)
 				else:
-					_feedback("Vamos brincar mais um pouco!", "Passe pelos três pontos da praça com Tob. Depois, aproxime-se dele e faça carinho.")
+					_feedback("Vamos brincar mais um pouco!", "Siga o caminho da praça para caminhar até que Tob se canse. Depois, aproxime-se dele e faça carinho.")
 			else:
 				state = State.CHOICE
 				player.set_enabled(false)
 				ui.show_choices("Tob quer brincar", "Você pode brincar junto na praça ou entrar em casa e jogar um graveto pela janela.", [{"id": &"stomp", "text": "Bater o pé"}, {"id": &"play", "text": "Correr e fazer carinho"}, {"id": &"cancel", "text": "Explorar"}])
-
+ 
 func _choose(id: StringName) -> void:
 	if state != State.CHOICE:
 		return
@@ -146,13 +153,13 @@ func _choose(id: StringName) -> void:
 			_travel(plaza)
 		_:
 			_resume()
-
+ 
 func _feedback(title: String, message: String, tone: EMAPhaseUI.Feedback = EMAPhaseUI.Feedback.NEUTRAL) -> void:
 	state = State.FEEDBACK
 	player.set_enabled(false)
 	follow.following = false
 	ui.show_message(title, message, "Continuar", tone)
-
+ 
 func _throw_stick() -> void:
 	state = State.THROWING
 	player.set_enabled(false)
@@ -161,14 +168,14 @@ func _throw_stick() -> void:
 	stick.modulate.a = 1.0
 	stick.show()
 	_throw_tween = create_tween()
-	var window: Node2D = house.get_node("Scenery/Interior/Window")
+	var window: Node2D = house.get_node("Scenery/Window")
 	var destination := (stick.get_parent() as Node2D).to_local(window.global_position)
 	_throw_tween.tween_property(stick, "position", destination, 0.6).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	_throw_tween.tween_property(stick, "modulate:a", 0.0, 0.2)
 	_throw_tween.tween_callback(func() -> void:
 		stick.hide()
 		_complete(1, content.stick_result))
-
+ 
 func _complete(points: int, message: String) -> void:
 	if state == State.COMPLETE:
 		return
@@ -180,7 +187,7 @@ func _complete(points: int, message: String) -> void:
 	phase_completed.emit(affection)
 	_refresh_ui()
 	ui.show_message("Fase concluída! +%d coração%s" % [points, "s" if points == 2 else ""], message, completion_button_text, EMAPhaseUI.Feedback.SUCCESS)
-
+ 
 func _advance() -> void:
 	if state == State.FEEDBACK:
 		_resume()
@@ -189,7 +196,7 @@ func _advance() -> void:
 			next_phase_requested.emit()
 		else:
 			_restart()
-
+ 
 func _refresh_ui() -> void:
 	if _active_area == null:
 		return
@@ -198,3 +205,4 @@ func _refresh_ui() -> void:
 		details = "BRINCADEIRA\nPercurso: %d / %d\n" % [route_index, route.get_child_count()]
 		details += "Agora faça carinho em Tob!" if route_index == route.get_child_count() else "Visite os pontos em ordem com Tob."
 	ui.update_overview(_active_area.display_name, starting_affection + affection, details, 4 if starting_affection > 0 else 2)
+ 

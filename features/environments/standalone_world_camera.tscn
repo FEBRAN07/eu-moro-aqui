@@ -1,5 +1,7 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene format=3 uid="uid://dxx6j7fyn182r"]
+
 [ext_resource type="PackedScene" path="res://features/environments/world_camera.tscn" id="1"]
-[node name="StandaloneCamera" instance=ExtResource("1")]
+
+[node name="StandaloneCamera" unique_id=1592969966 instance=ExtResource("1")]
 enabled = false
 standalone_only = true

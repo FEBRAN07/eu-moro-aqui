@@ -1,11 +1,31 @@
-[gd_scene format=3]
-[node name="Doghouse" type="Node2D"]
-[node name="Walls" type="Polygon2D" parent="."]
-polygon = PackedVector2Array(-46, -22, 46, -22, 46, 42, -46, 42)
+[gd_scene format=3 uid="uid://cm206bv08cawu"]
+
+[ext_resource type="Texture2D" uid="uid://dmtyy7n6286b7" path="res://assets/gab/casinha.png" id="1_jle21"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fdm2o"]
+size = Vector2(120, 135)
+
+[node name="Doghouse" type="Node2D" unique_id=421098284]
+
+[node name="Walls" type="Polygon2D" parent="." unique_id=1405142653]
 color = Color(0.77, 0.19, 0.16, 1)
-[node name="Roof" type="Polygon2D" parent="."]
-polygon = PackedVector2Array(-56, -22, 0, -64, 56, -22)
+polygon = PackedVector2Array(-46, -22, 46, -22, 46, 42, -46, 42)
+
+[node name="Roof" type="Polygon2D" parent="." unique_id=719246602]
 color = Color(0.45, 0.08, 0.09, 1)
-[node name="Door" type="Polygon2D" parent="."]
-polygon = PackedVector2Array(-19, 42, -19, 0, -10, -12, 10, -12, 19, 0, 19, 42)
+polygon = PackedVector2Array(-56, -22, 0, -64, 56, -22)
+
+[node name="Door" type="Polygon2D" parent="." unique_id=17790468]
 color = Color(0.16, 0.16, 0.19, 1)
+polygon = PackedVector2Array(-19, 42, -19, 0, -10, -12, 10, -12, 19, 0, 19, 42)
+
+[node name="Casinha" type="Sprite2D" parent="." unique_id=872132744]
+position = Vector2(88, -24)
+scale = Vector2(0.33203125, 0.3359375)
+texture = ExtResource("1_jle21")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=182524024]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=223651099]
+position = Vector2(-2, -17.5)
+shape = SubResource("RectangleShape2D_fdm2o")

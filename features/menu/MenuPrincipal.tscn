@@ -1,0 +1,61 @@
+[gd_scene format=3 uid="uid://cwuuqskeqh00p"]
+
+[ext_resource type="Script" uid="uid://ulcujpv07opg" path="res://features/menu/menu_principal.gd" id="1_arpot"]
+
+[node name="MenuPrincipal" type="Control" unique_id=56470256]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_arpot")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=57151297]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=171665324]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer" unique_id=48614341]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Label" type="Label" parent="CenterContainer/VBoxContainer" unique_id=573632930]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Eu Moro Aqui"
+horizontal_alignment = 1
+
+[node name="iniciar" type="Button" parent="CenterContainer/VBoxContainer" unique_id=529218770]
+custom_minimum_size = Vector2(220, 42)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "Iniciar"
+
+[node name="creditos" type="Button" parent="CenterContainer/VBoxContainer" unique_id=938252003]
+custom_minimum_size = Vector2(220, 42)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "Créditos"
+
+[node name="sair" type="Button" parent="CenterContainer/VBoxContainer" unique_id=2021094683]
+custom_minimum_size = Vector2(220, 42)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "Sair"
+
+[connection signal="pressed" from="CenterContainer/VBoxContainer/iniciar" to="." method="_on_iniciar_pressed"]
+[connection signal="pressed" from="CenterContainer/VBoxContainer/creditos" to="." method="_on_creditos_pressed"]
+[connection signal="pressed" from="CenterContainer/VBoxContainer/sair" to="." method="_on_sair_pressed"]

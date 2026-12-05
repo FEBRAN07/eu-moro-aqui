@@ -2,12 +2,34 @@
 
 [ext_resource type="Script" uid="uid://b4c3n2x4xyng2" path="res://features/environments/environment.gd" id="1"]
 [ext_resource type="PackedScene" uid="uid://b7ep4gt5ln7fi" path="res://features/interaction/interactable.tscn" id="2"]
+[ext_resource type="Texture2D" uid="uid://bomrx46dkxoj4" path="res://assets/gab/casaGameplay.png" id="2_jvp6d"]
 [ext_resource type="Texture2D" path="res://assets/pets/food_bowl.tres" id="3"]
-[ext_resource type="Texture2D" path="res://assets/pets/water_bowl.tres" id="4"]
-[ext_resource type="Texture2D" path="res://assets/food/cooked_beef.png" id="5"]
-[ext_resource type="PackedScene" path="res://features/environments/standalone_world_camera.tscn" id="6"]
+[ext_resource type="PackedScene" uid="uid://dxx6j7fyn182r" path="res://features/environments/standalone_world_camera.tscn" id="6"]
+[ext_resource type="Texture2D" uid="uid://cvgs6xdrsvh2w" path="res://assets/gab/casaOverlap.png" id="6_2ux0i"]
 
-[ext_resource type="PackedScene" path="res://features/environments/house_interior.tscn" id="7"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fdm2o"]
+size = Vector2(419, 60.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3c2fn"]
+size = Vector2(420, 65)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_osicj"]
+size = Vector2(173, 39)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_u840f"]
+size = Vector2(94, 189)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_syemq"]
+size = Vector2(123.5, 158.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6wcbk"]
+size = Vector2(109.5, 199)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tjjhq"]
+size = Vector2(227, 145)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yliq7"]
+size = Vector2(870, 135)
 
 [node name="House" type="Node2D" unique_id=223409771]
 script = ExtResource("1")
@@ -15,120 +37,94 @@ display_name = "Casa"
 walk_bounds = Rect2(60, 125, 720, 449)
 camera_frame = Rect2(24, 96, 816, 544)
 
-[node name="StandaloneCamera" parent="." instance=ExtResource("6")]
+[node name="CasaGameplay" type="Sprite2D" parent="." unique_id=1501256292]
+position = Vector2(438.00003, 370.24997)
+scale = Vector2(0.84570307, 0.83460355)
+texture = ExtResource("2_jvp6d")
+
+[node name="StandaloneCamera" parent="." unique_id=1619762123 instance=ExtResource("6")]
 
 [node name="Spawn" type="Marker2D" parent="." unique_id=751313743]
 unique_name_in_owner = true
-position = Vector2(415, 420)
+position = Vector2(437, 566)
 
 [node name="Scenery" type="Node2D" parent="." unique_id=1693584430]
-
-[node name="Interior" parent="Scenery" instance=ExtResource("7")]
 
 [node name="Interactions" type="Node2D" parent="." unique_id=863503712]
 unique_name_in_owner = true
 
 [node name="Door" parent="Interactions" unique_id=756533460 instance=ExtResource("2")]
-position = Vector2(408, 552)
+position = Vector2(435, 574)
 action_id = &"door"
 title = "Sair para a rua"
 
-[node name="Outline" parent="Interactions/Door"]
-visible = false
-
-[node name="Token" parent="Interactions/Door"]
-visible = false
-
-[node name="Icon" parent="Interactions/Door"]
-visible = false
-
-[node name="Title" parent="Interactions/Door"]
-offset_left = -90.0
-offset_right = 90.0
-offset_top = -40.0
-offset_bottom = -20.0
-horizontal_alignment = 1
-
 [node name="Leftovers" parent="Interactions" unique_id=1657002823 instance=ExtResource("2")]
-position = Vector2(528, 300)
+position = Vector2(750, 276)
 action_id = &"leftovers"
 title = "Restos de comida"
 
-[node name="Outline" parent="Interactions/Leftovers"]
-visible = false
-
-[node name="Token" parent="Interactions/Leftovers"]
-visible = false
-
-[node name="Icon" parent="Interactions/Leftovers"]
-visible = false
-
-[node name="FoodSprite" type="Sprite2D" parent="Interactions/Leftovers"]
-position = Vector2(0, -66)
-texture_filter = 1
-scale = Vector2(1.5, 1.5)
-texture = ExtResource("5")
-
-[node name="Indicator" parent="Interactions/Leftovers"]
-offset_top = -166.0
-offset_bottom = -106.0
-
-[node name="Title" parent="Interactions/Leftovers"]
-offset_left = -42.0
-offset_right = 42.0
-offset_top = -30.0
-offset_bottom = 16.0
-horizontal_alignment = 1
-autowrap_mode = 3
-
 [node name="Food" parent="Interactions" unique_id=773831108 instance=ExtResource("2")]
-position = Vector2(624, 300)
+position = Vector2(633, 515)
 
-[node name="Outline" parent="Interactions/Food"]
-visible = false
-
-[node name="Token" parent="Interactions/Food"]
-visible = false
-
-[node name="Icon" parent="Interactions/Food"]
-visible = false
-
-[node name="Bowl" type="Sprite2D" parent="Interactions/Food"]
+[node name="Bowl" type="Sprite2D" parent="Interactions/Food" unique_id=1118347901]
+z_index = 2
 texture_filter = 1
+position = Vector2(-1, 21)
 scale = Vector2(1.125, 1.125)
 texture = ExtResource("3")
 
-[node name="Title" parent="Interactions/Food"]
-offset_left = -42.0
-offset_right = 42.0
-offset_top = 39.0
-offset_bottom = 85.0
-horizontal_alignment = 1
-autowrap_mode = 3
-
 [node name="Water" parent="Interactions" unique_id=543779836 instance=ExtResource("2")]
-position = Vector2(752, 300)
+z_index = 1
+position = Vector2(798, 421)
 action_id = &"water"
 title = "Água fresca"
 
-[node name="Outline" parent="Interactions/Water"]
-visible = false
+[node name="CasaOverlap" type="Sprite2D" parent="." unique_id=1104097172]
+z_index = 1
+position = Vector2(641, 528.00006)
+scale = Vector2(0.8457031, 0.8544206)
+texture = ExtResource("6_2ux0i")
+region_enabled = true
+region_rect = Rect2(641.59985, 484.59995, 221.40002, 64.79996)
 
-[node name="Token" parent="Interactions/Water"]
-visible = false
+[node name="CasaOverlap2" type="Sprite2D" parent="." unique_id=927086109]
+z_index = 1
+position = Vector2(837.0918, 420.89597)
+scale = Vector2(1.0743668, 0.8654819)
+texture = ExtResource("6_2ux0i")
+region_enabled = true
+region_rect = Rect2(916.9999, 306.39993, 109.849976, 162)
 
-[node name="Icon" parent="Interactions/Water"]
-visible = false
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=97579769]
 
-[node name="Bowl" type="Sprite2D" parent="Interactions/Water"]
-texture_filter = 1
-scale = Vector2(2.25, 2.25)
-texture = ExtResource("4")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1802982429]
+position = Vector2(147, 621)
+shape = SubResource("RectangleShape2D_fdm2o")
 
-[node name="Title" parent="Interactions/Water"]
-offset_left = -42.0
-offset_right = 42.0
-offset_top = 39.0
-offset_bottom = 85.0
-horizontal_alignment = 1
-autowrap_mode = 3
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D" unique_id=1244544214]
+position = Vector2(729, 623)
+shape = SubResource("RectangleShape2D_3c2fn")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="StaticBody2D" unique_id=2100091042]
+position = Vector2(633.5, 568.5)
+shape = SubResource("RectangleShape2D_osicj")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="StaticBody2D" unique_id=1265458602]
+position = Vector2(823, 497.5)
+shape = SubResource("RectangleShape2D_u840f")
+
+[node name="CollisionShape2D5" type="CollisionShape2D" parent="StaticBody2D" unique_id=186652978]
+position = Vector2(608.25, 229.75)
+shape = SubResource("RectangleShape2D_syemq")
+
+[node name="CollisionShape2D6" type="CollisionShape2D" parent="StaticBody2D" unique_id=946630638]
+position = Vector2(763.25, 209.5)
+shape = SubResource("RectangleShape2D_6wcbk")
+
+[node name="CollisionShape2D7" type="CollisionShape2D" parent="StaticBody2D" unique_id=1260552120]
+position = Vector2(162.5, 235.5)
+shape = SubResource("RectangleShape2D_tjjhq")
+
+[node name="CollisionShape2D8" type="CollisionShape2D" parent="StaticBody2D" unique_id=726664637]
+position = Vector2(439, 162.5)
+shape = SubResource("RectangleShape2D_yliq7")

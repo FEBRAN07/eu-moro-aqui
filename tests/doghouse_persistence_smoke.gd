@@ -1,25 +1,28 @@
 extends SceneTree
 var _failed := false
-
+ 
 func _initialize() -> void:
 	call_deferred("_run")
-
+ 
 func _check(condition: bool, message: String) -> void:
 	if not condition:
 		_failed = true
 		push_error(message)
-
+ 
 func _intro(phase: Node) -> void:
 	for line in phase.content.intro_cutscene.lines: phase.cutscene.advance()
 	await phase.transition.finished
-
+ 
 func _interact(phase: Node, point: Vector2) -> void:
 	phase.player.position = point
 	phase.player.interaction_requested.emit()
-
+ 
 func _doghouse(phase: Node) -> Node2D:
 	return phase.street.get_node("Scenery/Doghouse")
-
+ 
+func _collider_disabled(phase: Node) -> bool:
+	return (_doghouse(phase).get_node("StaticBody2D/CollisionShape2D") as CollisionShape2D).disabled
+ 
 func _run() -> void:
 	# Use the real campaign owner with its last three phases to exercise both
 	# propagation boundaries and the full restart without repeating phase-one setup.
@@ -44,6 +47,8 @@ func _run() -> void:
 	var walls: Color = _doghouse(third).get_node("Walls").color
 	var roof: Color = _doghouse(third).get_node("Roof").color
 	_check(walls.r > walls.g * 2 and roof.r > roof.g * 2, "Doghouse walls and roof must use red tones.")
+	await process_frame
+	_check(_collider_disabled(third), "Doghouse must not collide in phase three, even after being assembled.")
 	third.ui.advance_requested.emit()
 	await game.transition.finished
 	var fourth: Node = game.current_phase
@@ -52,6 +57,8 @@ func _run() -> void:
 	_check(fourth.content.intro_cutscene.background.resource_path.ends_with("/poste.png"), "Conditional artwork must not mutate the shared intro Resource.")
 	await _intro(fourth)
 	_check(_doghouse(fourth).is_visible_in_tree(), "Doghouse must appear when phase-four gameplay starts.")
+	await process_frame
+	_check(not _collider_disabled(fourth), "Doghouse must collide in phase four when it was chosen in phase three.")
 	_interact(fourth, Vector2(317, 385))
 	await fourth.transition.finished
 	_interact(fourth, Vector2(570, 400))
@@ -69,6 +76,8 @@ func _run() -> void:
 	_check(fifth.cutscene.background.texture.resource_path.ends_with("/poste_casinha.png"), "Final introduction must also preserve the doghouse in its artwork.")
 	await _intro(fifth)
 	_check(game.doghouse_built and _doghouse(fifth).is_visible_in_tree(), "Final phase must also retain the red doghouse.")
+	await process_frame
+	_check(not _collider_disabled(fifth), "Doghouse must collide in phase five when it was chosen in phase three.")
 	_interact(fifth, fifth.tob.position)
 	fifth.ui.choice_buttons[2].pressed.emit()
 	fifth.ui.advance_requested.emit()
@@ -88,3 +97,4 @@ func _run() -> void:
 	if not _failed:
 		print("PASS: assembly-only persistence, red palette, phases 3→4→5, area transitions, normal rewards and full restart cleanup.")
 	quit(1 if _failed else 0)
+ 

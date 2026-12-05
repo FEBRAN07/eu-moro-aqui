@@ -1,62 +1,167 @@
-[gd_scene load_steps=7 format=3]
-[ext_resource type="Script" path="res://features/environments/environment.gd" id="1"]
-[ext_resource type="PackedScene" path="res://features/tob/tob.tscn" id="2"]
-[ext_resource type="PackedScene" path="res://features/interaction/interactable.tscn" id="3"]
-[ext_resource type="Script" path="res://features/tob/follow_component.gd" id="4"]
-[ext_resource type="PackedScene" path="res://features/environments/standalone_world_camera.tscn" id="5"]
-[ext_resource type="PackedScene" path="res://features/phase_two/plaza_scenery.tscn" id="6"]
-[node name="Plaza" type="Node2D"]
+[gd_scene format=3 uid="uid://dvcteqa1j5tmr"]
+
+[ext_resource type="Script" uid="uid://b4c3n2x4xyng2" path="res://features/environments/environment.gd" id="1"]
+[ext_resource type="PackedScene" uid="uid://5f3txvqgr3dw" path="res://features/tob/tob.tscn" id="2"]
+[ext_resource type="PackedScene" uid="uid://b7ep4gt5ln7fi" path="res://features/interaction/interactable.tscn" id="3"]
+[ext_resource type="Texture2D" uid="uid://ckats4dn8jll4" path="res://assets/gab/pracaGameplay.png" id="3_0sagm"]
+[ext_resource type="Script" uid="uid://bk088ocw105cw" path="res://features/tob/follow_component.gd" id="4"]
+[ext_resource type="Texture2D" uid="uid://doi7rjvqdwe81" path="res://assets/gab/chafarizPraca.png" id="4_h3jha"]
+[ext_resource type="PackedScene" uid="uid://dxx6j7fyn182r" path="res://features/environments/standalone_world_camera.tscn" id="5"]
+[ext_resource type="Texture2D" uid="uid://ds7syswwf4vw7" path="res://assets/gab/arvoreSprite.png" id="8_h3jha"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fdm2o"]
+size = Vector2(121, 487)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3c2fn"]
+size = Vector2(610, 213)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_osicj"]
+size = Vector2(408, 376.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_u840f"]
+size = Vector2(344.5, 332.5)
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_3c2fn"]
+custom_solver_bias = 1.0
+radius = 181.0
+height = 516.0
+
+[node name="Plaza" type="Node2D" unique_id=246676262]
 script = ExtResource("1")
 display_name = "Praça"
 walk_bounds = Rect2(60, 125, 750, 449)
-[node name="StandaloneCamera" parent="." instance=ExtResource("5")]
-[node name="Spawn" type="Marker2D" parent="."]
+
+[node name="StandaloneCamera" parent="." unique_id=609771371 instance=ExtResource("5")]
+
+[node name="PracaGameplay" type="Sprite2D" parent="." unique_id=127721939]
+position = Vector2(521.5, 333)
+scale = Vector2(1.0439453, 1.0518292)
+texture = ExtResource("3_0sagm")
+
+[node name="Spawn" type="Marker2D" parent="." unique_id=1962624605]
 unique_name_in_owner = true
-position = Vector2(170, 470)
-[node name="Scenery" parent="." instance=ExtResource("6")]
-[node name="Route" type="Node2D" parent="."]
+position = Vector2(104, 576)
+
+[node name="ChafarizPraca" type="Sprite2D" parent="." unique_id=1493880851]
+z_index = 1
+position = Vector2(521, 334.00003)
+scale = Vector2(1.0371094, 1.0365853)
+texture = ExtResource("4_h3jha")
+
+[node name="Interactions" type="Node2D" parent="." unique_id=1546066574]
 unique_name_in_owner = true
-[node name="Point1" type="Marker2D" parent="Route"]
-position = Vector2(260, 280)
-[node name="Marker" type="Polygon2D" parent="Route/Point1"]
-polygon = PackedVector2Array(0, -24, 24, 0, 0, 24, -24, 0)
-color = Color(1, 0.88, 0.35, 1)
-[node name="Number" type="Label" parent="Route/Point1"]
-position = Vector2(-8, -18)
-theme_override_colors/font_color = Color(0.12, 0.23, 0.20, 1)
-theme_override_font_sizes/font_size = 24
-text = "1"
-[node name="Point2" type="Marker2D" parent="Route"]
-position = Vector2(620, 280)
-[node name="Marker" type="Polygon2D" parent="Route/Point2"]
-polygon = PackedVector2Array(0, -24, 24, 0, 0, 24, -24, 0)
-color = Color(1, 0.88, 0.35, 1)
-[node name="Number" type="Label" parent="Route/Point2"]
-position = Vector2(-8, -18)
-theme_override_colors/font_color = Color(0.12, 0.23, 0.20, 1)
-theme_override_font_sizes/font_size = 24
-text = "2"
-[node name="Point3" type="Marker2D" parent="Route"]
-position = Vector2(620, 480)
-[node name="Marker" type="Polygon2D" parent="Route/Point3"]
-polygon = PackedVector2Array(0, -24, 24, 0, 0, 24, -24, 0)
-color = Color(1, 0.88, 0.35, 1)
-[node name="Number" type="Label" parent="Route/Point3"]
-position = Vector2(-8, -18)
-theme_override_colors/font_color = Color(0.12, 0.23, 0.20, 1)
-theme_override_font_sizes/font_size = 24
-text = "3"
-[node name="Interactions" type="Node2D" parent="."]
+
+[node name="Tob" parent="Interactions" unique_id=1914294277 instance=ExtResource("2")]
 unique_name_in_owner = true
-[node name="Tob" parent="Interactions" instance=ExtResource("2")]
-unique_name_in_owner = true
-position = Vector2(250, 470)
-title = "Brincar / fazer carinho em Tob"
-[node name="Follow" type="Node" parent="Interactions/Tob" node_paths=PackedStringArray("actor")]
+position = Vector2(253, 556)
+title = "Brincar com Tob"
+
+[node name="Follow" type="Node" parent="Interactions/Tob" unique_id=2064720709 node_paths=PackedStringArray("actor")]
 unique_name_in_owner = true
 script = ExtResource("4")
 actor = NodePath("..")
-[node name="Exit" parent="Interactions" instance=ExtResource("3")]
-position = Vector2(80, 550)
+
+[node name="Exit" parent="Interactions" unique_id=425899298 instance=ExtResource("3")]
+position = Vector2(108, 574)
 action_id = &"exit_plaza"
 title = "Voltar à rua"
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1075738659]
+visible = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=325171609]
+position = Vector2(50.5, 233.5)
+shape = SubResource("RectangleShape2D_fdm2o")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D" unique_id=1989560320]
+position = Vector2(295, 96.5)
+shape = SubResource("RectangleShape2D_3c2fn")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="StaticBody2D" unique_id=1483106276]
+position = Vector2(793, 170.75)
+shape = SubResource("RectangleShape2D_osicj")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="StaticBody2D" unique_id=1110434564]
+position = Vector2(892.25, 513.25)
+shape = SubResource("RectangleShape2D_u840f")
+
+[node name="CollisionShape2D5" type="CollisionShape2D" parent="StaticBody2D" unique_id=1505808821]
+position = Vector2(488, 779)
+shape = SubResource("CapsuleShape2D_3c2fn")
+
+[node name="ArvoreSprite" type="Sprite2D" parent="." unique_id=2030782588]
+z_index = 1
+position = Vector2(510, 330.50006)
+scale = Vector2(1.0878906, 1.0564024)
+texture = ExtResource("8_h3jha")
+
+[node name="ArvoreSprite2" type="Sprite2D" parent="." unique_id=830959852]
+z_index = 2
+position = Vector2(63, 89)
+texture = ExtResource("8_h3jha")
+flip_h = true
+region_enabled = true
+region_rect = Rect2(478.60004, 11.100006, 540, 492.40002)
+
+[node name="Route" type="Node2D" parent="." unique_id=1188566039]
+unique_name_in_owner = true
+
+[node name="Point1" type="Marker2D" parent="Route" unique_id=139635103]
+position = Vector2(241, 443)
+
+[node name="Marker" type="Polygon2D" parent="Route/Point1" unique_id=1028308383]
+visible = false
+position = Vector2(11, 10.999992)
+scale = Vector2(3.125, 2.5625)
+color = Color(1, 0.88, 0.35, 1)
+polygon = PackedVector2Array(0, -24, 24, 0, 0, 24, -24, 0, -16.292969, -7.707016)
+
+[node name="Number" type="Label" parent="Route/Point1" unique_id=689558401]
+visible = false
+offset_left = -3.0
+offset_top = -10.0
+offset_right = 11.0
+offset_bottom = 24.0
+theme_override_colors/font_color = Color(0.12, 0.23, 0.2, 1)
+theme_override_font_sizes/font_size = 24
+text = "1"
+
+[node name="Point2" type="Marker2D" parent="Route" unique_id=432687585]
+position = Vector2(406, 335)
+
+[node name="Marker" type="Polygon2D" parent="Route/Point2" unique_id=1904639765]
+visible = false
+position = Vector2(4.9999695, 3)
+scale = Vector2(3.7291667, 3.1666667)
+color = Color(1, 0.88, 0.35, 1)
+polygon = PackedVector2Array(-0.2681656, -31.263153, 24, 0, 0.53630066, 31.894745, -24, 0)
+
+[node name="Number" type="Label" parent="Route/Point2" unique_id=1052979540]
+visible = false
+offset_left = 2.0
+offset_top = -16.0
+offset_right = 35.0
+offset_bottom = 18.0
+theme_override_colors/font_color = Color(0.12, 0.23, 0.2, 1)
+theme_override_font_sizes/font_size = 24
+text = "2"
+
+[node name="Point3" type="Marker2D" parent="Route" unique_id=81190971]
+position = Vector2(676, 432)
+
+[node name="Marker" type="Polygon2D" parent="Route/Point3" unique_id=2012121391]
+visible = false
+position = Vector2(42, -45)
+scale = Vector2(2.375, 1.9791666)
+color = Color(1, 0.88, 0.35, 1)
+polygon = PackedVector2Array(-3.3684387, -42.44211, 22.736847, -22.231583, 50.526306, -8.589478, 33.263153, 13.642105, 2.9473572, 48, -42.947372, 21.221054)
+
+[node name="Number" type="Label" parent="Route/Point3" unique_id=19048668]
+visible = false
+offset_left = 34.0
+offset_top = -49.0
+offset_right = 48.0
+offset_bottom = -15.0
+theme_override_colors/font_color = Color(0.12, 0.23, 0.2, 1)
+theme_override_font_sizes/font_size = 24
+text = "3"

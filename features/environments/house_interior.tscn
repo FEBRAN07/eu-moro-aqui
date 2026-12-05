@@ -1,9 +1,8 @@
-[gd_scene format=4]
+[gd_scene format=4 uid="uid://cld2u6o3nuhwh"]
 
-[ext_resource type="PackedScene" path="res://features/environments/standalone_world_camera.tscn" id="1_176oa"]
-[ext_resource type="Script" path="res://features/environments/world_camera.gd" id="2_40n36"]
-[ext_resource type="TileSet" path="res://features/environments/tilesets/interior.tres" id="3_6wm6a"]
-[ext_resource type="Texture2D" path="res://assets/modern_interiors/furniture_48.png" id="4_iiaqs"]
+[ext_resource type="PackedScene" uid="uid://dxx6j7fyn182r" path="res://features/environments/standalone_world_camera.tscn" id="1_176oa"]
+[ext_resource type="TileSet" uid="uid://bwcj7lt8r7qjg" path="res://features/environments/tilesets/interior.tres" id="3_6wm6a"]
+[ext_resource type="Texture2D" uid="uid://csp8falsqeou8" path="res://assets/modern_interiors/furniture_48.png" id="4_iiaqs"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_xkje7"]
 atlas = ExtResource("4_iiaqs")
@@ -82,14 +81,9 @@ size = Vector2(360, 48)
 [node name="HouseInterior" type="Node2D" unique_id=819272793]
 texture_filter = 1
 
-[node name="StandaloneCamera" type="Camera2D" parent="." unique_id=234982482 instance=ExtResource("1_176oa")]
-position = Vector2(648, 324)
-enabled = false
-zoom = Vector2(0.79012346, 0.79012346)
-script = ExtResource("2_40n36")
+[node name="StandaloneCamera" parent="." unique_id=234982482 instance=ExtResource("1_176oa")]
 design_size = Vector2(816, 544)
 design_origin = Vector2(24, 96)
-standalone_only = true
 
 [node name="Backdrop" type="Polygon2D" parent="." unique_id=1882893233]
 color = Color(0.16078432, 0.15294118, 0.2, 1)

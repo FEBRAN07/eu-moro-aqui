@@ -1,8 +1,17 @@
-[gd_scene load_steps=3 format=3]
-[ext_resource type="PackedScene" path="res://features/environments/street.tscn" id="1"]
-[ext_resource type="PackedScene" path="res://features/interaction/interactable.tscn" id="2"]
-[node name="Street" instance=ExtResource("1")]
-[node name="PlazaGate" parent="Interactions" instance=ExtResource("2")]
+[gd_scene format=3 uid="uid://bwvr2jsaw4bew"]
+
+[ext_resource type="PackedScene" uid="uid://c8cagphy2n1xi" path="res://features/environments/street.tscn" id="1"]
+[ext_resource type="PackedScene" uid="uid://b7ep4gt5ln7fi" path="res://features/interaction/interactable.tscn" id="2"]
+
+[node name="Street" unique_id=1772694950 instance=ExtResource("1")]
+
+[node name="Tob" parent="Interactions" parent_id_path=PackedInt32Array(1176572556) index="1" unique_id=264751461]
+position = Vector2(636, 395)
+
+[node name="PlazaGate" parent="Interactions" parent_id_path=PackedInt32Array(1176572556) index="2" unique_id=2000701002 instance=ExtResource("2")]
 position = Vector2(560, 570)
 action_id = &"plaza"
 title = "Ir à praça"
+
+[node name="CollisionShape2D5" parent="StaticBody2D" parent_id_path=PackedInt32Array(614789011) index="4" unique_id=584277790]
+position = Vector2(640, 398)

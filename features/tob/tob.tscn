@@ -1,24 +1,27 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene format=3 uid="uid://5f3txvqgr3dw"]
 
-[ext_resource type="PackedScene" path="res://features/interaction/interactable.tscn" id="1"]
-[ext_resource type="SpriteFrames" path="res://features/tob/tob_idle.tres" id="2"]
+[ext_resource type="PackedScene" uid="uid://b7ep4gt5ln7fi" path="res://features/interaction/interactable.tscn" id="1"]
+[ext_resource type="SpriteFrames" uid="uid://bwgnxyfbot8gt" path="res://features/tob/tob_idle.tres" id="2"]
 
-[node name="Tob" instance=ExtResource("1")]
+[node name="Tob" unique_id=1230026470 instance=ExtResource("1")]
 action_id = &"tob"
 title = "Falar com Tob"
 
-[node name="Outline" parent="."]
-visible = false
-[node name="Token" parent="."]
-visible = false
-[node name="Icon" parent="."]
-visible = false
+[node name="Title" parent="." index="3" unique_id=241891430]
+offset_left = -57.0
+offset_right = 113.0
+text = "Falar com Tob"
 
-[node name="Visual" type="AnimatedSprite2D" parent="."]
+[node name="Indicator" parent="." index="4" unique_id=1747317679]
+offset_left = 17.0
+offset_right = 65.0
+
+[node name="Visual" type="AnimatedSprite2D" parent="." index="5" unique_id=344069872]
 unique_name_in_owner = true
-position = Vector2(0, -22)
-scale = Vector2(2, 2)
 texture_filter = 1
+position = Vector2(61, -24.000015)
+scale = Vector2(0.29919437, 0.34277347)
 sprite_frames = ExtResource("2")
-animation = &"idle"
+animation = &"sad"
 autoplay = "idle"
+frame_progress = 0.9648699

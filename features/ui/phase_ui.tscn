@@ -23,8 +23,8 @@ anchor_left = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = -224.0
-theme_type_variation = &"SidebarPanel"
 mouse_filter = 2
+theme_type_variation = &"SidebarPanel"
 
 [node name="Info" type="VBoxContainer" parent="Root/Sidebar" unique_id=1965929485]
 layout_mode = 2
@@ -38,17 +38,17 @@ theme_override_colors/font_color = Color(0.75, 0.83, 0.87, 1)
 theme_override_font_sizes/font_size = 16
 text = "FASE 1"
 
-[node name="ObjectivePanel" type="PanelContainer" parent="Root/Sidebar/Info"]
+[node name="ObjectivePanel" type="PanelContainer" parent="Root/Sidebar/Info" unique_id=620905967]
 layout_mode = 2
 mouse_filter = 2
 theme_type_variation = &"HUDHighlightPanel"
 
-[node name="Content" type="VBoxContainer" parent="Root/Sidebar/Info/ObjectivePanel"]
+[node name="Content" type="VBoxContainer" parent="Root/Sidebar/Info/ObjectivePanel" unique_id=1478526105]
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 4
 
-[node name="Title" type="Label" parent="Root/Sidebar/Info/ObjectivePanel/Content"]
+[node name="Title" type="Label" parent="Root/Sidebar/Info/ObjectivePanel/Content" unique_id=1172467950]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.91, 0.57, 1)
 theme_override_font_sizes/font_size = 14
@@ -73,6 +73,7 @@ layout_mode = 2
 theme_override_colors/font_color = Color(0.95, 0.36, 0.44, 1)
 theme_override_font_sizes/font_size = 32
 text = "♡♡"
+autowrap_mode = 3
 
 [node name="Spacer" type="Control" parent="Root/Sidebar/Info" unique_id=617704836]
 layout_mode = 2
@@ -84,18 +85,18 @@ layout_mode = 2
 mouse_filter = 2
 theme_type_variation = &"HUDHighlightPanel"
 
-[node name="Content" type="VBoxContainer" parent="Root/Sidebar/Info/Controls"]
+[node name="Content" type="VBoxContainer" parent="Root/Sidebar/Info/Controls" unique_id=1489431599]
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 6
 
-[node name="Title" type="Label" parent="Root/Sidebar/Info/Controls/Content"]
+[node name="Title" type="Label" parent="Root/Sidebar/Info/Controls/Content" unique_id=566350337]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.91, 0.57, 1)
 theme_override_font_sizes/font_size = 16
 text = "CONTROLES"
 
-[node name="Commands" type="Label" parent="Root/Sidebar/Info/Controls/Content"]
+[node name="Commands" type="Label" parent="Root/Sidebar/Info/Controls/Content" unique_id=809120036]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/font_size = 15
@@ -106,8 +107,9 @@ autowrap_mode = 3
 [node name="Modal" type="PanelContainer" parent="Root" unique_id=13174197]
 unique_name_in_owner = true
 layout_mode = 1
-anchor_right = 1.0
+anchors_preset = 12
 anchor_top = 1.0
+anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = 24.0
 offset_top = -310.0
@@ -141,27 +143,27 @@ layout_mode = 2
 size_flags_horizontal = 8
 text = "Continuar"
 
-[node name="Choices" type="HBoxContainer" parent="Root/Modal/Content"]
+[node name="Choices" type="HBoxContainer" parent="Root/Modal/Content" unique_id=95846995]
 unique_name_in_owner = true
 visible = false
 layout_mode = 2
 theme_override_constants/separation = 10
 
-[node name="Choice1" type="Button" parent="Root/Modal/Content/Choices"]
+[node name="Choice1" type="Button" parent="Root/Modal/Content/Choices" unique_id=1773379821]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 16
 
-[node name="Choice2" type="Button" parent="Root/Modal/Content/Choices"]
+[node name="Choice2" type="Button" parent="Root/Modal/Content/Choices" unique_id=979522793]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 16
 
-[node name="Choice3" type="Button" parent="Root/Modal/Content/Choices"]
+[node name="Choice3" type="Button" parent="Root/Modal/Content/Choices" unique_id=1983112001]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 50)
 layout_mode = 2

@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://dgyaan5i7p1eg"]
+
+[ext_resource type="Script" uid="uid://bj8j5tsj7o72d" path="res://features/menu/creditos.gd" id="1_gtlum"]
+
+[node name="Creditos" type="Control" unique_id=610895891]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_gtlum")
+
+[node name="Fundo" type="ColorRect" parent="." unique_id=876987776]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Centralizador" type="CenterContainer" parent="." unique_id=752880837]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Conteudo" type="VBoxContainer" parent="Centralizador" unique_id=1621018899]
+layout_mode = 2
+theme_override_constants/separation = 15
+
+[node name="Titulo" type="Label" parent="Centralizador/Conteudo" unique_id=1475804857]
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+text = "Créditos"
+
+[node name="Desenvolvedores" type="Label" parent="Centralizador/Conteudo" unique_id=1277333795]
+layout_mode = 2
+text = "Desenvolvido por: Felipe, Vanderson, Gabriel, Manuella, Giovana"
+
+[node name="Agradecimentos" type="Label" parent="Centralizador/Conteudo" unique_id=691189755]
+layout_mode = 2
+text = "Obrigado por jogar!"
+
+[node name="Voltar" type="Button" parent="Centralizador/Conteudo" unique_id=463702890]
+layout_mode = 2
+text = "Menu"
+
+[connection signal="pressed" from="Centralizador/Conteudo/Voltar" to="." method="_on_voltar_pressed"]

@@ -1,47 +1,115 @@
 [gd_scene format=3 uid="uid://d0ffbi7l3kmb2"]
 
 [ext_resource type="Script" uid="uid://b4c3n2x4xyng2" path="res://features/environments/environment.gd" id="1"]
-[ext_resource type="PackedScene" path="res://features/environments/standalone_world_camera.tscn" id="2"]
+[ext_resource type="PackedScene" uid="uid://dxx6j7fyn182r" path="res://features/environments/standalone_world_camera.tscn" id="2"]
+[ext_resource type="Texture2D" uid="uid://ct3hiht8hiux6" path="res://assets/gab/veterinarioGameplay.png" id="2_g13y6"]
 [ext_resource type="PackedScene" uid="uid://b7ep4gt5ln7fi" path="res://features/interaction/interactable.tscn" id="3"]
-[ext_resource type="PackedScene" path="res://features/tob/tob.tscn" id="4"]
-[ext_resource type="PackedScene" path="res://features/npc/adult.tscn" id="5"]
-[ext_resource type="PackedScene" uid="uid://dxrwotdohc1rt" path="res://features/phase_four/clinic_scenery.tscn" id="6"]
-[ext_resource type="SpriteFrames" path="res://features/phase_five/tob_resting.tres" id="7"]
+[ext_resource type="Texture2D" uid="uid://d1dxdlhhs2vmy" path="res://assets/gab/spritesVeterinario.png" id="3_1h1te"]
+[ext_resource type="PackedScene" uid="uid://5f3txvqgr3dw" path="res://features/tob/tob.tscn" id="4"]
+[ext_resource type="PackedScene" uid="uid://bjuevd4avu1ly" path="res://features/npc/adult.tscn" id="5"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fdm2o"]
+size = Vector2(387, 264.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3c2fn"]
+size = Vector2(644.5, 311.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_osicj"]
+size = Vector2(341, 41)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_u840f"]
+size = Vector2(93.5, 50.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_syemq"]
+size = Vector2(621, 55)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6wcbk"]
+size = Vector2(678, 71)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tjjhq"]
+size = Vector2(163.5, 60.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yliq7"]
+size = Vector2(79, 149.5)
 
 [node name="Clinic" type="Node2D" unique_id=898065385]
 script = ExtResource("1")
 display_name = "Clínica veterinária"
 walk_bounds = Rect2(60, 125, 750, 449)
 
+[node name="VeterinarioGameplay" type="Sprite2D" parent="." unique_id=1007676272]
+position = Vector2(508, 337)
+texture = ExtResource("2_g13y6")
+
+[node name="SpritesVeterinario" type="Sprite2D" parent="." unique_id=1650772793]
+position = Vector2(509, 333)
+texture = ExtResource("3_1h1te")
+
 [node name="StandaloneCamera" parent="." unique_id=2087832710 instance=ExtResource("2")]
 
 [node name="Spawn" type="Marker2D" parent="." unique_id=192159500]
 unique_name_in_owner = true
-position = Vector2(280, 460)
-
-[node name="Scenery" parent="." unique_id=934287117 instance=ExtResource("6")]
+position = Vector2(257, 619)
 
 [node name="Interactions" type="Node2D" parent="." unique_id=26924396]
 unique_name_in_owner = true
 
 [node name="Veterinarian" parent="Interactions" unique_id=575196236 instance=ExtResource("5")]
-position = Vector2(620, 290)
+position = Vector2(636, 394)
 action_id = &"vet"
 title = "Consultar veterinário"
 
 [node name="Tob" parent="Interactions" unique_id=1398339061 instance=ExtResource("4")]
-position = Vector2(420, 270)
+unique_name_in_owner = true
+position = Vector2(177, 163)
 title = "Tob aguarda atendimento"
-
-[node name="Visual" parent="Interactions/Tob"]
-sprite_frames = ExtResource("7")
-animation = &"rest"
-autoplay = "rest"
+radius = 200.0
 
 [node name="Mother" parent="Interactions" unique_id=382447804 instance=ExtResource("5")]
-position = Vector2(340, 430)
+position = Vector2(66, 309)
 
 [node name="Exit" parent="Interactions" unique_id=1832118365 instance=ExtResource("3")]
-position = Vector2(100, 540)
+position = Vector2(255, 617)
 action_id = &"exit_clinic"
 title = "Voltar à rua"
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=476188966]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=290057400]
+position = Vector2(188.5, 207.75)
+shape = SubResource("RectangleShape2D_fdm2o")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D" unique_id=1474858848]
+position = Vector2(702.75, 168.75)
+shape = SubResource("RectangleShape2D_3c2fn")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="StaticBody2D" unique_id=943676815]
+position = Vector2(854.5, 346.5)
+shape = SubResource("RectangleShape2D_osicj")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="StaticBody2D" unique_id=1315272238]
+position = Vector2(61.25, 570.25)
+shape = SubResource("RectangleShape2D_u840f")
+
+[node name="CollisionShape2D5" type="CollisionShape2D" parent="StaticBody2D" unique_id=747010111]
+position = Vector2(722.5, 569.5)
+shape = SubResource("RectangleShape2D_syemq")
+
+[node name="CollisionShape2D6" type="CollisionShape2D" parent="StaticBody2D" unique_id=2078633715]
+position = Vector2(686, 635)
+shape = SubResource("RectangleShape2D_6wcbk")
+
+[node name="CollisionShape2D7" type="CollisionShape2D" parent="StaticBody2D" unique_id=219085957]
+position = Vector2(76.25, 632.25)
+shape = SubResource("RectangleShape2D_tjjhq")
+
+[node name="CollisionShape2D8" type="CollisionShape2D" parent="StaticBody2D" unique_id=1489772241]
+position = Vector2(648.5, 364.75)
+shape = SubResource("RectangleShape2D_yliq7")
+
+[node name="SpritesVeterinario2" type="Sprite2D" parent="." unique_id=415402160]
+z_index = 1
+position = Vector2(509, 491)
+texture = ExtResource("3_1h1te")
+region_enabled = true
+region_rect = Rect2(0, 430.59995, 1024, 110.69998)

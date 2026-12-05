@@ -1,23 +1,23 @@
 extends SceneTree
 var _failed := false
-
+ 
 func _initialize() -> void:
 	call_deferred("_run")
-
+ 
 func _check(condition: bool, message: String) -> void:
 	if not condition:
 		_failed = true
 		push_error(message)
-
+ 
 func _intro(phase: Node) -> void:
 	for entry in phase.content.intro_cutscene.lines:
 		phase.cutscene.advance()
 	await phase.transition.finished
-
+ 
 func _interact(phase: Node, point: Vector2) -> void:
 	phase.player.position = point
 	phase.player.interaction_requested.emit()
-
+ 
 func _run() -> void:
 	var game: Node = (load("res://features/campaign/campaign.tscn") as PackedScene).instantiate()
 	root.add_child(game)
@@ -88,6 +88,7 @@ func _run() -> void:
 	_check(game.phase_index == 4 and game.total_affection == 7, "Final phase must preserve prior affection.")
 	var fifth: Node = game.current_phase
 	_check(not fifth.street.get_node("Scenery/Doghouse").visible, "Final phase must omit a doghouse that was never assembled.")
+	_check((fifth.street.get_node("Scenery/Doghouse/StaticBody2D/CollisionShape2D") as CollisionShape2D).disabled, "Unassembled doghouse must never collide.")
 	_check(fifth.starting_affection == 7 and fifth.cutscene.playing, "Final phase must start with its silent intro.")
 	await _intro(fifth)
 	_interact(fifth, Vector2(720, 440))
@@ -113,3 +114,4 @@ func _run() -> void:
 	if not _failed:
 		print("PASS: progression through five phases, ending, duplicate-input guard, cumulative affection and complete campaign restart.")
 	quit(1 if _failed else 0)
+ 
