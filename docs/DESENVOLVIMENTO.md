@@ -4,6 +4,13 @@ Este documento registra o trabalho realizado no protótipo das fases 1 a 5 e def
 um fluxo para as próximas alterações. Descreve o estado atual do projeto;
 recomendações futuras não significam funcionalidades já implementadas.
 
+Após a integração da pixel art própria, os registros de tilesets e packs externos
+abaixo passaram a ser históricos. Foram removidos os 11 packs sem uso, a pasta
+`features/environments/tilesets/`, as subcenas antigas de decoração e os quatro
+testes específicos dessas montagens. As cenas atuais usam `assets/gab/`; cutscenes
+e menu usam `assets/team/`. O atlas dos potes e o graveto continuam necessários.
+O README principal descreve a organização atual.
+
 ## 1. Partir do GDD e delimitar a entrega
 
 O desenvolvimento começou pela leitura do GDD fornecido pelo usuário em
@@ -95,8 +102,8 @@ de conteúdo nem alterar um Resource compartilhado para representar progresso.
 ### Feedback visual das escolhas
 
 O controlador classifica a mensagem usando `EMAPhaseUI.Feedback`: `SUCCESS`
-para ração, água e conclusão; `ERROR` para restos de comida e tentativa de
-alimentar sem ração; `NEUTRAL` para mensagens sem julgamento. A UI aplica
+para ração, água e conclusão; `ERROR` para restos de comida;
+`NEUTRAL` para orientação ao interagir com Tob sem ração e mensagens sem julgamento. A UI aplica
 as variações `SuccessMessage` (verde) e `ErrorMessage` (vermelha), definidas
 em `phase_theme.tres`, somente ao painel de diálogo. Não modificar o StyleBox
 compartilhado em runtime: isso mudaria também HUD, botões e cutscene.
@@ -412,7 +419,7 @@ sem AtlasTexture, inicialmente com escala 2 × e filtro nearest. Após o ajuste
 de proporção dos itens, a escala passou a 1,5×. Os visuais provisórios
 foram ocultados, preservando `action_id = &"leftovers"`, posição, título, indicador
 e orientação educativa, sem conceder ração ou afeto.
-Detalhes de origem e licença pendente estão no [README do asset](../assets/food/README.md).
+Detalhes de origem e licença pendente estão no README do asset (registro histórico; pack removido).
 
 ### Tob como cena reutilizável
 
@@ -432,7 +439,7 @@ reutilizar a descoberta por proximidade. Alterar a aparência na cena de Tob e
 as animações no SpriteFrames, sem duplicar seu visual dentro de cada cenário.
 Abrir `tob.tscn` com F6 permite inspecionar a animação sem carregar uma fase.
 A arte das cutscenes é independente e não foi substituída por esta alteração.
-Origem e licença pendente estão no [README dos cachorros](../assets/dogs/README.md).
+Origem e licença pendente estão no README dos cachorros (registro histórico; pack removido).
 
 ## 8. Ferramentas e limites de verificação
 
@@ -662,9 +669,6 @@ godot --headless --path . --script tests/phase_four_smoke.gd
 godot --headless --path . --script tests/phase_five_smoke.gd
 godot --headless --path . --script tests/campaign_smoke.gd
 godot --headless --path . --script tests/resolution_smoke.gd
-godot --headless --path . --script tests/house_interior_smoke.gd
-godot --headless --path . --script tests/plaza_smoke.gd
-godot --headless --path . --script tests/clinic_smoke.gd
 ```
 
 Quando a sessão não permitir escrita nos diretórios pessoais do Godot, prefixar

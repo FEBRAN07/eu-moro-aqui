@@ -2,10 +2,21 @@
 
 [ext_resource type="Script" uid="uid://b0lpp30lxejge" path="res://features/ui/phase_ui.gd" id="1"]
 [ext_resource type="Theme" uid="uid://cil6cokxub5ui" path="res://features/ui/phase_theme.tres" id="2"]
+[ext_resource type="AudioStream" uid="uid://hf50s8i2ycgv" path="res://assets/audio/incorrect_choice.mp3" id="3"]
+[ext_resource type="AudioStream" path="res://assets/audio/correct_choice.mp3" id="4"]
 
 [node name="PhaseUI" type="CanvasLayer" unique_id=954678172]
 layer = 10
 script = ExtResource("1")
+
+[node name="IncorrectSound" type="AudioStreamPlayer" parent="." unique_id=595760717]
+stream = ExtResource("3")
+volume_db = 1.522
+
+[node name="CorrectSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("4")
+volume_db = -12.0
+bus = &"SFX"
 
 [node name="Root" type="Control" parent="." unique_id=146561412]
 layout_mode = 3
@@ -115,6 +126,8 @@ offset_left = 24.0
 offset_top = -310.0
 offset_right = -248.0
 offset_bottom = -16.0
+grow_horizontal = 2
+grow_vertical = 0
 mouse_filter = 2
 
 [node name="Content" type="VBoxContainer" parent="Root/Modal" unique_id=318884175]

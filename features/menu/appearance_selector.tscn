@@ -1,0 +1,100 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://features/menu/appearance_selector.gd" id="1"]
+[ext_resource type="Theme" path="res://features/menu/menu_theme.tres" id="2"]
+
+[sub_resource type="StyleBoxFlat" id="Card"]
+bg_color = Color(0.65, 0.37, 0.23, 1)
+content_margin_left = 12.0
+content_margin_right = 12.0
+content_margin_top = 10.0
+content_margin_bottom = 10.0
+border_width_left = 3
+border_width_right = 3
+border_width_top = 3
+border_width_bottom = 3
+border_color = Color(0.96, 0.74, 0.4, 1)
+
+[sub_resource type="StyleBoxFlat" id="Frame"]
+bg_color = Color(0.25, 0.13, 0.09, 1)
+content_margin_left = 4.0
+content_margin_right = 4.0
+content_margin_top = 4.0
+content_margin_bottom = 4.0
+
+[node name="AppearanceSelector" type="PanelContainer"]
+texture_filter = 1
+theme = ExtResource("2")
+theme_override_styles/panel = SubResource("Card")
+script = ExtResource("1")
+
+[node name="Content" type="VBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Title" type="Label" parent="Content"]
+layout_mode = 2
+text = "Escolha sua aparência"
+horizontal_alignment = 1
+
+[node name="Frame" type="PanelContainer" parent="Content"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("Frame")
+
+[node name="Canvas" type="Control" parent="Content/Frame"]
+custom_minimum_size = Vector2(0, 190)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Sky" type="ColorRect" parent="Content/Frame/Canvas"]
+layout_mode = 1
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.39, 0.7, 0.83, 1)
+
+[node name="Grass" type="ColorRect" parent="Content/Frame/Canvas"]
+layout_mode = 1
+anchor_top = 0.75
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.25, 0.42, 0.22, 1)
+
+[node name="Portrait" type="TextureRect" parent="Content/Frame/Canvas"]
+unique_name_in_owner = true
+layout_mode = 1
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Navigation" type="HBoxContainer" parent="Content"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="PreviousAppearance" type="Button" parent="Content/Navigation"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(44, 36)
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "◀"
+tooltip_text = "Aparência anterior"
+
+[node name="AppearanceCounter" type="Label" parent="Content/Navigation"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "1 / 18"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="NextAppearance" type="Button" parent="Content/Navigation"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(44, 36)
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "▶"
+tooltip_text = "Próxima aparência"

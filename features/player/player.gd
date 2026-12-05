@@ -10,6 +10,12 @@ signal interaction_requested
 
 func _ready() -> void:
 	controls.interaction_requested.connect(func() -> void: interaction_requested.emit())
+	CharacterSelection.appearance_changed.connect(_apply_appearance)
+	_apply_appearance(CharacterSelection.get_frames())
+	_update_animation()
+
+func _apply_appearance(frames: SpriteFrames) -> void:
+	anim.sprite_frames = frames
 	_update_animation()
 
 func set_enabled(value: bool) -> void:

@@ -57,7 +57,13 @@ unique_name_in_owner = true
 [node name="Veterinarian" parent="Interactions" unique_id=575196236 instance=ExtResource("5")]
 position = Vector2(636, 394)
 action_id = &"vet"
-title = "Consultar veterinário"
+title = "Consultar veterinária"
+
+[node name="MotherSprite" parent="Interactions/Veterinarian"]
+visible = false
+
+[node name="DocSprite" parent="Interactions/Veterinarian"]
+visible = true
 
 [node name="Tob" parent="Interactions" unique_id=1398339061 instance=ExtResource("4")]
 unique_name_in_owner = true

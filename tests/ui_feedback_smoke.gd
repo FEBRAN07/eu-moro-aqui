@@ -21,14 +21,28 @@ func _run() -> void:
 	var sidebar_style := sidebar.get_theme_stylebox("panel")
 	var neutral := ui.modal.get_theme_stylebox("panel") as StyleBoxFlat
 	var neutral_color := neutral.bg_color
+	var sound_completions: Array[int] = [0]
+	ui.incorrect_sound.finished.connect(func() -> void: sound_completions[0] += 1)
 	ui.show_message("Correto", "Ração e água fresca.", "Continuar", EMAPhaseUI.Feedback.SUCCESS)
+	_check(not ui.incorrect_sound.playing, "Correct choices must not play the incorrect-choice jingle.")
+	_check(ui.correct_sound.playing and ui.correct_sound.stream.resource_path == "res://assets/audio/correct_choice.mp3" and not ui.correct_sound.stream.loop, "Correct feedback must play the supplied success jingle once.")
+	_check(ui.correct_sound.bus == &"SFX" and AudioServer.get_bus_index(&"SFX") > 0, "Correct-choice sound must use the effects bus.")
 	var green := ui.modal.get_theme_stylebox("panel") as StyleBoxFlat
 	_check(green.bg_color.g > green.bg_color.r and green.bg_color.g > green.bg_color.b, "Success panel must resolve to a green style.")
 	ui.show_message("Incorreto", "Restos temperados.", "Continuar", EMAPhaseUI.Feedback.ERROR)
 	var red := ui.modal.get_theme_stylebox("panel") as StyleBoxFlat
+	_check(ui.incorrect_sound.playing and ui.incorrect_sound.stream.resource_path == "res://assets/audio/incorrect_choice.mp3" and not ui.incorrect_sound.stream.loop, "Incorrect feedback must play the supplied MP3 without looping.")
+	_check(AudioServer.get_bus_index(ui.incorrect_sound.bus) >= 0, "The configured incorrect-choice bus must exist.")
+	_check(not ui.correct_sound.playing, "Error feedback must stop an overlapping success jingle.")
+	var deadline := Time.get_ticks_msec() + int((ui.incorrect_sound.stream.get_length() + 1.0) * 1000)
+	while ui.incorrect_sound.playing and Time.get_ticks_msec() < deadline:
+		await create_timer(0.05).timeout
+	_check(not ui.incorrect_sound.playing and sound_completions[0] == 1, "One incorrect choice must finish its jingle once without repeating.")
 	_check(red.bg_color.r > red.bg_color.g and red.bg_color.r > red.bg_color.b, "Error panel must resolve to a red style.")
 	_check(sidebar.get_theme_stylebox("panel") == sidebar_style and neutral.bg_color == neutral_color, "Feedback must not mutate the shared theme or sidebar.")
 	ui.show_message("Informação", "Mensagem neutra.")
+	_check(not ui.incorrect_sound.playing, "Neutral feedback must not trigger the incorrect-choice sound.")
+	_check(not ui.correct_sound.playing, "Neutral feedback must not trigger the correct-choice sound.")
 	_check(ui.modal.get_theme_stylebox("panel") == neutral, "Default message must reset the feedback color.")
 	var default_heading_color := ui.heading.get_theme_color("font_color")
 	ui.show_dialogue_choices("Criança", "Vamos ajudar Tob?", [{"id": &"help", "text": "Ajudar"}])
@@ -40,6 +54,12 @@ func _run() -> void:
 	ui.show_message("Informação", "Mensagem neutra.")
 	_check(ui.modal.get_theme_stylebox("panel") == neutral and ui.heading.get_theme_color("font_color") == default_heading_color, "Neutral messages must restore panel and heading after dialogue.")
 	ui.show_message("Correto", "Outra mensagem.", "Continuar", EMAPhaseUI.Feedback.SUCCESS)
+	var success_completions: Array[int] = [0]
+	ui.correct_sound.finished.connect(func() -> void: success_completions[0] += 1)
+	deadline = Time.get_ticks_msec() + int((ui.correct_sound.stream.get_length() + 1.0) * 1000)
+	while ui.correct_sound.playing and Time.get_ticks_msec() < deadline:
+		await create_timer(0.05).timeout
+	_check(not ui.correct_sound.playing and not ui.incorrect_sound.playing and success_completions[0] == 1, "Success jingle must finish once, without looping or triggering the error sound.")
 	ui.hide_message()
 	_check(not ui.modal.visible and ui.modal.theme_type_variation == &"", "Hiding a message must reset its style.")
 	ui.choice_selected.connect(func(id: StringName) -> void:
@@ -75,6 +95,8 @@ func _run() -> void:
 	_check(_selected == &"cancel" and _selection_count == 2, "Mouse must select the requested option without double activation (selected=%s, count=%d, point=%s)." % [_selected, _selection_count, point])
 	ui.queue_free()
 	await process_frame
+	root.get_node("GameAudio").stop_all()
+	await create_timer(0.15).timeout
 	if not _failed:
 		print("PASS: green/red feedback styles, neutral reset, shared theme isolation and keyboard/mouse choices.")
 	quit(1 if _failed else 0)

@@ -73,7 +73,7 @@ func _run() -> void:
 	_check(phase.has_water, "Door transitions must preserve water.")
 	_choice(phase, Vector2(720, 440), 0)
 	_check(phase.water_offered and phase.water_bowl.visible and phase.affection == 0 and _rewards == 0, "Only water must show the bowl without granting hearts or completing the phase.")
-	_check(phase.ui.modal.theme_type_variation == &"ErrorMessage" and phase.ui.body.text == phase.content.bad_choice and phase.alert.stream != null, "Water-only choice must show educational red feedback and an alert.")
+	_check(phase.ui.modal.theme_type_variation == &"ErrorMessage" and phase.ui.body.text == phase.content.bad_choice and phase.ui.incorrect_sound.stream != null, "Water-only choice must show educational red feedback and an alert.")
 	phase.ui.advance_requested.emit()
 	_interact(phase, Vector2(317, 385))
 	await phase.transition.finished

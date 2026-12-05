@@ -16,7 +16,6 @@ enum State { INTRO, TRAVEL, EXPLORE, CHOICE, FEEDBACK, COMPLETE }
 @onready var ui: EMAPhaseUI = %PhaseUI
 @onready var cutscene: EMACutscene = %Cutscene
 @onready var transition: EMATransition = %Transition
-@onready var alert: AudioStreamPlayer = %Alert
 @onready var howl: AudioStreamPlayer = %Howl
 @onready var water_bowl: Sprite2D = street.get_node_or_null("%WaterBowl")
 @onready var doghouse: Node2D = street.find_child("Doghouse", true, false)
@@ -39,6 +38,7 @@ var _intro_transition := false
 var _street_mother_default_title := ""
  
 func _ready() -> void:
+	GameAudio.set_phase(4)
 	assert(content != null and content.intro_cutscene != null and content.intro_cutscene.is_valid())
 	_street_mother_default_title = street_mother.title
 	player.interaction_requested.connect(_interact)
@@ -75,7 +75,7 @@ func _restart() -> void:
 	_set_tob_animation(&"sick")
 	house.set_item_available(&"water", true)
 	howl.stop()
-	alert.stop()
+
 	for area in [street, house, clinic]:
 		area.set_active(false)
 	player.set_enabled(false)
@@ -230,7 +230,6 @@ func _choose(id: StringName) -> void:
 					water_offered = true
 					if water_bowl != null:
 						water_bowl.show()
-					alert.play()
 					_feedback("Só água não é suficiente", content.bad_choice, EMAPhaseUI.Feedback.ERROR)
 				else:
 					_feedback("Busque água limpa", "Você encontra água na casa. Depois, volte até Tob. Também é importante chamar um adulto.")

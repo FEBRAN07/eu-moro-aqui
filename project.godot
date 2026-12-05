@@ -11,8 +11,13 @@ config_version=5
 [application]
 
 config/name="Eu Moro Aqui — Protótipo"
-run/main_scene="res://features/campaign/campaign.tscn"
+run/main_scene="res://features/menu/MenuPrincipal.tscn"
 config/features=PackedStringArray("4.7")
+
+[autoload]
+
+GameAudio="*res://features/audio/game_audio.tscn"
+CharacterSelection="*res://features/player/character_selection.gd"
 
 [display]
 

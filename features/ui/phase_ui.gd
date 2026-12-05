@@ -13,6 +13,8 @@ enum Feedback { NEUTRAL, SUCCESS, ERROR }
 @onready var choice_buttons: Array[Button] = [%Choice1, %Choice2, %Choice3]
 @onready var phase_title: Label = %PhaseTitle
 @onready var objective: Label = %Objective
+@onready var incorrect_sound: AudioStreamPlayer = $IncorrectSound
+@onready var correct_sound: AudioStreamPlayer = $CorrectSound
 @onready var _default_heading_color: Color = heading.get_theme_color("font_color")
 var _choice_ids: Array[StringName] = []
  
@@ -42,8 +44,12 @@ func show_message(title: String, message: String, button_text := "Continuar", fe
 	match feedback:
 		Feedback.SUCCESS:
 			modal.theme_type_variation = &"SuccessMessage"
+			incorrect_sound.stop()
+			correct_sound.play()
 		Feedback.ERROR:
 			modal.theme_type_variation = &"ErrorMessage"
+			correct_sound.stop()
+			incorrect_sound.play()
 		_:
 			modal.theme_type_variation = &""
 	heading.text = title

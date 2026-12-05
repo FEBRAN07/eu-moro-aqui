@@ -21,6 +21,7 @@ var affection := 0
 var _active_area: EMAEnvironment
 
 func _ready() -> void:
+	GameAudio.set_phase(1)
 	assert(content != null and content.intro_cutscene != null and content.intro_cutscene.is_valid(), "Assign phase content and its intro cutscene in Inspector.")
 	player.interaction_requested.connect(_interact)
 	ui.advance_requested.connect(_advance)
@@ -102,7 +103,7 @@ func _interact() -> void:
 			if has_food:
 				_complete()
 			else:
-				_feedback("Tob está com fome", "Entre na casa e procure ração na cozinha para alimentar Tob.", EMAPhaseUI.Feedback.ERROR)
+				_feedback("Tob está com fome", "Entre na casa e procure ração na cozinha para alimentar Tob.")
 	_refresh_ui()
 
 func _feedback(title: String, message: String, feedback: EMAPhaseUI.Feedback = EMAPhaseUI.Feedback.NEUTRAL) -> void:

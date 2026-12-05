@@ -76,7 +76,7 @@ func _run() -> void:
 	_check(phase.has_cloth and phase.has_kennel, "Door transitions must preserve shelter materials.")
 	_choice(phase, 0)
 	_check(phase.cloth_placed and phase.cloth.visible and not phase.has_cloth and phase.affection == 0 and _rewards == 0, "Cloth outside must not complete or reward the phase.")
-	_check(phase.ui.modal.theme_type_variation == &"ErrorMessage" and phase.ui.body.text == phase.content.bad_choice and phase.alert.stream != null, "Incorrect cloth shelter must show the GDD warning in red with an alert sound.")
+	_check(phase.ui.modal.theme_type_variation == &"ErrorMessage" and phase.ui.body.text == phase.content.bad_choice and phase.ui.incorrect_sound.stream != null, "Incorrect cloth shelter must show the GDD warning in red with an alert sound.")
 	phase.ui.advance_requested.emit()
 	_choice(phase, 1)
 	_check(phase.state == phase.State.COMPLETE and phase.affection == 1 and _rewards == 1, "Placing a wooden doghouse must award one heart exactly once.")

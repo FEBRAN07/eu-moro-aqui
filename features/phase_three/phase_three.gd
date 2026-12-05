@@ -15,7 +15,6 @@ enum State { INTRO, TRAVEL, EXPLORE, CHOICE, FEEDBACK, COMPLETE }
 @onready var ui: EMAPhaseUI = %PhaseUI
 @onready var cutscene: EMACutscene = %Cutscene
 @onready var transition: EMATransition = %Transition
-@onready var alert: AudioStreamPlayer = %Alert
 @onready var tob: EMAInteractable = street.get_node("%Tob")
 # Home position comes from the scene, so moving Tob in the editor is respected.
 @onready var tob_home: Vector2 = tob.position
@@ -35,6 +34,7 @@ var _intro_transition := false
 var _bringing_inside := false
  
 func _ready() -> void:
+	GameAudio.set_phase(3)
 	assert(content != null and content.intro_cutscene != null and content.intro_cutscene.is_valid())
 	player.interaction_requested.connect(_interact)
 	ui.advance_requested.connect(_advance)
@@ -160,7 +160,6 @@ func _choose(id: StringName) -> void:
 				has_cloth = false
 				cloth_placed = true
 				cloth.show()
-				alert.play()
 				_feedback("O pano não é um abrigo", content.bad_choice, EMAPhaseUI.Feedback.ERROR)
 		&"kennel":
 			if not has_kennel:

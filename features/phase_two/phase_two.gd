@@ -16,7 +16,6 @@ enum State { INTRO, TRAVEL, EXPLORE, CHOICE, FEEDBACK, PLAYING, THROWING, COMPLE
 @onready var ui: EMAPhaseUI = %PhaseUI
 @onready var cutscene: EMACutscene = %Cutscene
 @onready var transition: EMATransition = %Transition
-@onready var alert: AudioStreamPlayer = %Alert
 @onready var route: Node2D = plaza.get_node("%Route")
 @onready var companion: EMAInteractable = plaza.get_node("%Tob")
 @onready var follow: EMAFollowComponent = plaza.get_node("%Follow")
@@ -33,6 +32,7 @@ var _intro_transition := false
 var _throw_tween: Tween
  
 func _ready() -> void:
+	GameAudio.set_phase(2)
 	assert(content != null and content.intro_cutscene.is_valid())
 	player.interaction_requested.connect(_interact)
 	ui.advance_requested.connect(_advance)
@@ -45,6 +45,7 @@ func _ready() -> void:
 	_restart()
  
 func _restart() -> void:
+	GameAudio.set_plaza_active(false)
 	affection = 0
 	route_index = 0
 	_playing_together = false
@@ -99,6 +100,7 @@ func _on_covered() -> void:
 	for area in [street, house, plaza]:
 		area.set_active(area == _pending_area)
 	_active_area = _pending_area
+	GameAudio.set_plaza_active(_active_area == plaza)
 	player.walk_bounds = _active_area.walk_bounds
 	$WorldCamera.frame_environment(_active_area)
 	player.global_position = _active_area.spawn.global_position
@@ -112,6 +114,9 @@ func _on_covered() -> void:
 		ui.show()
 	_refresh_ui()
  
+func _exit_tree() -> void:
+	GameAudio.set_plaza_active(false)
+
 func _resume() -> void:
 	state = State.PLAYING if _playing_together and _active_area == plaza else State.EXPLORE
 	follow.following = state == State.PLAYING
@@ -146,7 +151,6 @@ func _choose(id: StringName) -> void:
 		return
 	match id:
 		&"stomp":
-			alert.play()
 			_feedback("Isso assusta o Tob", content.bad_choice, EMAPhaseUI.Feedback.ERROR)
 		&"play":
 			_playing_together = true

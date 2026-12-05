@@ -9,7 +9,6 @@
 [ext_resource type="PackedScene" path="res://features/ui/transition.tscn" id="7"]
 [ext_resource type="PackedScene" uid="uid://by7xdl2jgwjdq" path="res://features/cutscene/cutscene.tscn" id="8"]
 [ext_resource type="PackedScene" path="res://features/environments/world_camera.tscn" id="9"]
-[ext_resource type="Script" uid="uid://kt2dtyxxvxs2" path="res://features/ui/feedback_alert.gd" id="10"]
 [ext_resource type="Resource" uid="uid://cobgx2clkgxfk" path="res://features/phase_four/phase_content.tres" id="11"]
 [ext_resource type="Script" uid="uid://b6sviw3egnh5b" path="res://features/tob/soft_howl.gd" id="12"]
 
@@ -39,11 +38,6 @@ unique_name_in_owner = true
 
 [node name="Cutscene" parent="." unique_id=1600100474 instance=ExtResource("8")]
 unique_name_in_owner = true
-
-[node name="Alert" type="AudioStreamPlayer" parent="." unique_id=1716637247]
-unique_name_in_owner = true
-volume_db = -16.0
-script = ExtResource("10")
 
 [node name="Howl" type="AudioStreamPlayer" parent="." unique_id=1558257522]
 unique_name_in_owner = true

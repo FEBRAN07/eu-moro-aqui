@@ -91,7 +91,7 @@ func _run() -> void:
 	phase.player.position = Vector2(720, 440)
 	phase.player.interaction_requested.emit()
 	_check(phase.state == phase.State.FEEDBACK and phase.affection == 0, "Water alone cannot complete the phase.")
-	_check(phase.ui.modal.theme_type_variation == &"ErrorMessage", "Attempting to feed without food must display a red message.")
+	_check(phase.ui.modal.theme_type_variation == &"", "Interacting with hungry Tob without food must display neutral guidance.")
 	phase.ui.advance_requested.emit()
 	_check(phase.player.test_move(Transform2D(0.0, Vector2(317, 420)), Vector2(0, -140)), "Returning to the street must restore collisions.")
 	phase.player.position = Vector2(317, 385)

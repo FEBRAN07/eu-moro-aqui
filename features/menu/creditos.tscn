@@ -1,52 +1,185 @@
-[gd_scene format=3 uid="uid://dgyaan5i7p1eg"]
+[gd_scene load_steps=4 format=3 uid="uid://dgyaan5i7p1eg"]
 
-[ext_resource type="Script" uid="uid://bj8j5tsj7o72d" path="res://features/menu/creditos.gd" id="1_gtlum"]
+[ext_resource type="Script" path="res://features/menu/creditos.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/team/menu/telacredito.png" id="2"]
+[ext_resource type="Theme" path="res://features/menu/menu_theme.tres" id="3"]
 
-[node name="Creditos" type="Control" unique_id=610895891]
+[node name="Creditos" type="Control"]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("1_gtlum")
+texture_filter = 1
+theme = ExtResource("3")
+script = ExtResource("1")
 
-[node name="Fundo" type="ColorRect" parent="." unique_id=876987776]
+[node name="Background" type="TextureRect" parent="."]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0, 0, 0, 1)
+mouse_filter = 2
+texture = ExtResource("2")
+expand_mode = 1
+stretch_mode = 6
 
-[node name="Centralizador" type="CenterContainer" parent="." unique_id=752880837]
+[node name="Margins" type="MarginContainer" parent="."]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_constants/margin_left = 64
+theme_override_constants/margin_top = 32
+theme_override_constants/margin_right = 64
+theme_override_constants/margin_bottom = 32
 
-[node name="Conteudo" type="VBoxContainer" parent="Centralizador" unique_id=1621018899]
+[node name="Panel" type="PanelContainer" parent="Margins"]
 layout_mode = 2
-theme_override_constants/separation = 15
 
-[node name="Titulo" type="Label" parent="Centralizador/Conteudo" unique_id=1475804857]
+[node name="Content" type="VBoxContainer" parent="Margins/Panel"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 36
-text = "Créditos"
+theme_override_constants/separation = 16
+alignment = 1
 
-[node name="Desenvolvedores" type="Label" parent="Centralizador/Conteudo" unique_id=1277333795]
+[node name="Title" type="Label" parent="Margins/Panel/Content"]
 layout_mode = 2
-text = "Desenvolvido por: Felipe, Vanderson, Gabriel, Manuella, Giovana"
+theme_override_font_sizes/font_size = 28
+theme_override_colors/font_color = Color(1, 0.91, 0.71, 1)
+text = "Equipe de Desenvolvimento:"
+horizontal_alignment = 1
 
-[node name="Agradecimentos" type="Label" parent="Centralizador/Conteudo" unique_id=691189755]
+[node name="Team" type="GridContainer" parent="Margins/Panel/Content"]
+unique_name_in_owner = true
 layout_mode = 2
-text = "Obrigado por jogar!"
+columns = 2
+theme_override_constants/h_separation = 24
+theme_override_constants/v_separation = 10
 
-[node name="Voltar" type="Button" parent="Centralizador/Conteudo" unique_id=463702890]
+[node name="Name0" type="Label" parent="Margins/Panel/Content/Team"]
+custom_minimum_size = Vector2(400, 0)
 layout_mode = 2
-text = "Menu"
+size_flags_horizontal = 3
+text = "Responsável"
+vertical_alignment = 1
+autowrap_mode = 3
+theme_override_colors/font_color = Color(1, 0.82, 0.56, 1)
 
-[connection signal="pressed" from="Centralizador/Conteudo/Voltar" to="." method="_on_voltar_pressed"]
+[node name="Role0" type="Label" parent="Margins/Panel/Content/Team"]
+custom_minimum_size = Vector2(340, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Função"
+vertical_alignment = 1
+autowrap_mode = 3
+theme_override_colors/font_color = Color(1, 0.82, 0.56, 1)
+
+[node name="Name1" type="Label" parent="Margins/Panel/Content/Team"]
+custom_minimum_size = Vector2(400, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Felipe Brandes"
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="Role1" type="Label" parent="Margins/Panel/Content/Team"]
+custom_minimum_size = Vector2(340, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Programador"
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="Name2" type="Label" parent="Margins/Panel/Content/Team"]
+custom_minimum_size = Vector2(400, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Gabriel Martins"
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="Role2" type="Label" parent="Margins/Panel/Content/Team"]
+custom_minimum_size = Vector2(340, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Ilustrador"
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="Name3" type="Label" parent="Margins/Panel/Content/Team"]
+custom_minimum_size = Vector2(400, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Giovanna Rafaela L. T. Pereira"
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="Role3" type="Label" parent="Margins/Panel/Content/Team"]
+custom_minimum_size = Vector2(340, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Game Designer"
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="Name4" type="Label" parent="Margins/Panel/Content/Team"]
+custom_minimum_size = Vector2(400, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Gisele Brandelero Camargo"
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="Role4" type="Label" parent="Margins/Panel/Content/Team"]
+custom_minimum_size = Vector2(340, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Roteirista/Professora Coordenadora"
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="Name5" type="Label" parent="Margins/Panel/Content/Team"]
+custom_minimum_size = Vector2(400, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Manuella das Neves Bottega"
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="Role5" type="Label" parent="Margins/Panel/Content/Team"]
+custom_minimum_size = Vector2(340, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Artista de Assets 2D"
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="Name6" type="Label" parent="Margins/Panel/Content/Team"]
+custom_minimum_size = Vector2(400, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Vanderson Soares de Lima Junior"
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="Role6" type="Label" parent="Margins/Panel/Content/Team"]
+custom_minimum_size = Vector2(340, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Programador"
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="Back" type="Button" parent="Margins/Panel/Content"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(220, 44)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Voltar ao menu"
+
+[connection signal="pressed" from="Margins/Panel/Content/Back" to="." method="_on_voltar_pressed"]

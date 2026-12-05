@@ -2,43 +2,8 @@
 
 [ext_resource type="Script" uid="uid://f72t1hw1vdnn" path="res://features/player/player.gd" id="1"]
 [ext_resource type="Script" uid="uid://ds4kjqjdxd4fb" path="res://features/player/player_input.gd" id="2"]
-[ext_resource type="Texture2D" uid="uid://buy1lruapo8vl" path="res://assets/gab/criancaIdle.png" id="4_i250s"]
-[ext_resource type="Texture2D" uid="uid://cdyrgu81sku70" path="res://assets/gab/criancaAnda1.png" id="4_kt1oa"]
-[ext_resource type="Texture2D" uid="uid://bdvcknxbf70l8" path="res://assets/gab/criancaAnda2.png" id="5_k34i2"]
-[ext_resource type="Texture2D" uid="uid://bcbps5xlukyjo" path="res://assets/gab/criancaAnda3.png" id="6_47rrt"]
-[ext_resource type="Texture2D" uid="uid://dt55oo0tklp35" path="res://assets/gab/criancaAnda4.png" id="7_uqugw"]
-[ext_resource type="Texture2D" uid="uid://dx4taij5e8i0c" path="res://assets/gab/criancaAnda5.png" id="8_5rlqq"]
 
-[sub_resource type="SpriteFrames" id="SpriteFrames_fdm2o"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("4_i250s")
-}],
-"loop": 1,
-"name": &"idle",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("4_kt1oa")
-}, {
-"duration": 1.0,
-"texture": ExtResource("5_k34i2")
-}, {
-"duration": 1.0,
-"texture": ExtResource("6_47rrt")
-}, {
-"duration": 1.0,
-"texture": ExtResource("7_uqugw")
-}, {
-"duration": 1.0,
-"texture": ExtResource("8_5rlqq")
-}],
-"loop": 1,
-"name": &"walk",
-"speed": 5.0
-}]
+[ext_resource type="SpriteFrames" path="res://features/player/appearances/brancoLoiro.tres" id="3"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8knwe"]
 size = Vector2(45, 9)
@@ -54,7 +19,8 @@ script = ExtResource("2")
 unique_name_in_owner = true
 position = Vector2(-6, -18)
 scale = Vector2(0.25390625, 0.28710938)
-sprite_frames = SubResource("SpriteFrames_fdm2o")
+texture_filter = 1
+sprite_frames = ExtResource("3")
 animation = &"idle"
 
 [node name="Feet" type="CollisionShape2D" parent="." unique_id=1168775214]

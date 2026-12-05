@@ -54,7 +54,7 @@ func _run() -> void:
 	phase.ui.choice_buttons[0].pressed.emit()
 	_check(phase.state == phase.State.FEEDBACK and phase.affection == 0 and _rewards == 0, "Stomping must show feedback without completing or rewarding.")
 	_check(phase.ui.modal.theme_type_variation == &"ErrorMessage" and phase.ui.body.text == phase.content.bad_choice, "Stomping must retain the GDD warning in a red panel.")
-	_check(phase.alert.stream != null, "Wrong choice must have an alert sound.")
+	_check(phase.ui.incorrect_sound.stream != null, "Wrong choice must have an alert sound.")
 	phase.ui.advance_requested.emit()
 	_interact(phase, Vector2(317, 385))
 	await phase.transition.finished

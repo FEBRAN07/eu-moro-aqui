@@ -15,7 +15,6 @@ enum State { INTRO, TRAVEL, EXPLORE, CHOICE, FEEDBACK, ENDING, COMPLETE }
 @onready var ui: EMAPhaseUI = %PhaseUI
 @onready var cutscene: EMACutscene = %Cutscene
 @onready var transition: EMATransition = %Transition
-@onready var alert: AudioStreamPlayer = %Alert
 @onready var tob: EMAInteractable = street.get_node("%Tob")
 @onready var indoor_tob: EMAInteractable = house.get_node("%Tob")
 @onready var carried_tob: Node2D = %CarriedTob
@@ -40,6 +39,7 @@ var _pending_area: EMAEnvironment
 var _ending_data: EMACutsceneData
  
 func _ready() -> void:
+	GameAudio.set_phase(5)
 	assert(content != null and content.intro_cutscene.is_valid() and content.temporary_ending.is_valid() and content.adoption_ending.is_valid())
 	player.interaction_requested.connect(_interact)
 	ui.advance_requested.connect(_advance)
@@ -182,7 +182,6 @@ func _resume() -> void:
 		return
 	if _leaving_alone and _active_area == house:
 		_leaving_alone = false
-		alert.play()
 		_feedback("Tob ainda precisa de você", content.bad_choice, EMAPhaseUI.Feedback.ERROR)
 		return
 	if not carrying_tob and not welcomed and _active_area == street:
